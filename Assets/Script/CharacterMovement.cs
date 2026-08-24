@@ -1,0 +1,148 @@
+using UnityEngine;
+using System.Collections;
+
+[RequireComponent(typeof(Rigidbody))]
+public class CharacterMovement : MonoBehaviour
+{
+    [SerializeField] private MovementAttributes _movementAttributes;
+    [SerializeField] private Transform _orientation;
+    [SerializeField] private Transform _raycastTransform;
+
+    private GameObject _player;
+
+    public MovementAttributes MovementAttributes => _movementAttributes;
+    public bool IsGrounded { get; private set; } = true;
+    public bool IsFudgeGrounded => Time.timeSinceLevelLoad < _lastGroundedTime + MovementAttributes.GroundedFudgeTime;
+    public Vector3 GroundNormal { get; private set; } = Vector3.up;
+    public Vector3 MoveInput { get; private set; }
+    public Vector3 LocalMoveInput { get; private set; }
+    public Vector3 LookDirection {  get; private set; }
+
+    public bool CanMove { get; set; } = true;
+    public float MoveSpeedMultiplier { get; set; } = 1f;
+    public float TurnSpeedMultiplier { get; set; } = 1f;
+    public float ForcedMovement { get; set; } = 0f;
+    public bool HasMoveInput => MoveInput.magnitude > 0.2f;
+    public Vector2 RawMoveInput;
+
+    private Rigidbody _rigidbody;
+    private float _lastGroundedTime = -Mathf.Infinity;
+
+    private float _defaultGravity;
+    private bool _didMoveInput = false;
+
+    public Vector3 Velocity
+    {
+        get => _rigidbody.linearVelocity;
+        private set => _rigidbody.linearVelocity = value;
+    }
+
+    public void Awake()
+    {
+        _rigidbody = GetComponent<Rigidbody>();
+        _rigidbody.constraints = RigidbodyConstraints.FreezeRotation;
+        _rigidbody.interpolation = RigidbodyInterpolation.Interpolate;
+        _rigidbody.useGravity = false;
+
+        LookDirection = transform.forward;
+    }
+
+    public void SetMoveInput(Vector3 input)
+    {
+        Vector3 flattened = input.Flatten();
+        MoveInput = Vector3.ClampMagnitude(flattened, 1f);
+        LocalMoveInput = transform.InverseTransformDirection(MoveInput);
+    }
+
+    public void SetLookDirection(Vector3 direction)
+    {
+        if (direction.magnitude < 0.05f) return;
+        LookDirection = direction.Flatten().normalized;
+    }
+
+    public void StartJump()
+    {
+        if(CanMove && IsGrounded)
+        {
+            Jump();
+        }
+    }
+
+    private void Jump()
+    {
+        float jumpVelocity = Mathf.Sqrt(2f * -MovementAttributes.Gravity * MovementAttributes.JumpHeight);
+        Velocity = new Vector3(Velocity.x, jumpVelocity, Velocity.z);
+
+    }
+
+    private void FixedUpdate()
+    {
+        Vector3 input = MoveInput;
+        if (ForcedMovement > 0f) input = transform.forward * ForcedMovement;
+        Vector3 right = Vector3.Cross(transform.up, input);
+        Vector3 forward = Vector3.Cross(right, GroundNormal);
+        Vector3 targetVelocity = forward * (MovementAttributes.Speed * MoveSpeedMultiplier);
+        Vector3 velocityDiff = targetVelocity.Flatten() - Velocity.Flatten();
+
+        float control = IsGrounded ? 1f : MovementAttributes.AirControl;
+        if(!IsGrounded) control *= MoveInput.magnitude;
+        Vector3 acceleration = velocityDiff * (MovementAttributes.Acceleration * control);
+        acceleration += GroundNormal * MovementAttributes.Gravity;
+        Debug.DrawRay(transform.position, GroundNormal);
+        Debug.DrawRay(transform.position, forward);
+        _rigidbody.AddForce(acceleration);
+
+        if(IsGrounded || MovementAttributes.AirTurning)
+        {
+            Quaternion targetRotation = Quaternion.LookRotation(LookDirection);
+            Quaternion rotation = Quaternion.Slerp(transform.rotation, targetRotation, Time.deltaTime * MovementAttributes.TurnSpeed * TurnSpeedMultiplier);
+            _rigidbody.MoveRotation(rotation);
+        }
+
+    }
+
+
+    void Update()
+    {
+        IsGrounded = CheckGrounded();
+
+        if (!CanMove)
+        {
+            SetMoveInput(Vector3.zero);
+            SetLookDirection(transform.forward);
+        }
+    }
+
+    private bool CheckGrounded()
+    {
+        Vector3 start = _raycastTransform.TransformPoint(MovementAttributes.GroundCheckStart);
+        Vector3 end = _raycastTransform.TransformPoint(MovementAttributes.GroundCheckEnd);
+        Vector3 diff = end - start;
+        Vector3 dir = diff.normalized;
+        float distance = diff.magnitude;
+        if(Physics.SphereCast(start, MovementAttributes.GroundCheckRadius, dir, out RaycastHit hit, distance, MovementAttributes.GroundMask))
+        {
+            bool angleValid = Vector3.Angle(Vector3.up, hit.normal) < MovementAttributes.MaxSlopeAngle;
+            if (angleValid)
+            {
+                _lastGroundedTime = Time.timeSinceLevelLoad;
+                GroundNormal = hit.normal;
+                return true;
+            }
+        }
+
+        GroundNormal = Vector3.up;
+        return false;
+    }
+
+    private void OnDrawGizmosSelected()
+    {
+        float lineLength = 5f;
+        Gizmos.color = Color.red;
+        Vector3 start = _orientation.position + Vector3.up * 1f;
+        Vector3 end = start + transform.forward * lineLength;
+
+        Gizmos.DrawLine(start, end);
+
+    }
+}
