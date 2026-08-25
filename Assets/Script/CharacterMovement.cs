@@ -135,6 +135,12 @@ public class CharacterMovement : MonoBehaviour
         return false;
     }
 
+    public void OnImpairmentOne()
+    {
+        MoveSpeedMultiplier = 0.5f;
+        Debug.Log("Impairment One");
+    }
+
     private void OnDrawGizmosSelected()
     {
         float lineLength = 5f;
