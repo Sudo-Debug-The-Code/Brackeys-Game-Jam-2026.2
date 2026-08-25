@@ -144,5 +144,15 @@ public class CharacterMovement : MonoBehaviour
 
         Gizmos.DrawLine(start, end);
 
+        if (_raycastTransform == null || MovementAttributes == null) return;
+
+        Vector3 sphereStart = _raycastTransform.TransformPoint(MovementAttributes.GroundCheckStart);
+        Vector3 sphereEnd = _raycastTransform.TransformPoint(MovementAttributes.GroundCheckEnd);
+
+        Gizmos.color = IsGrounded ? Color.green : Color.red;
+        Gizmos.DrawWireSphere(sphereStart, MovementAttributes.GroundCheckRadius);
+        Gizmos.DrawWireSphere(sphereEnd, MovementAttributes.GroundCheckRadius);
+        Gizmos.DrawLine(sphereStart, sphereEnd);
+
     }
 }

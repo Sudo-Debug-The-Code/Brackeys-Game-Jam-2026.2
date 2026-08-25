@@ -6,6 +6,13 @@ public class PlayerController : MonoBehaviour
 {
     [SerializeField] private GameObject _target;
     [SerializeField] private bool _autoPossess = true;
+    [SerializeField] private Transform _cameraHolder;
+    [SerializeField] private float _lookSensitivity = 2f;
+    [SerializeField] private float _pitchMin = -80f;
+    [SerializeField] private float _pitchMax = 80f;
+
+    private float _yaw;
+    private float _pitch;
 
     private Camera _mainCamera;
     private CharacterMovement _characterMovement;
@@ -63,12 +70,18 @@ public class PlayerController : MonoBehaviour
     {
         if(_possessed)
         {
-            Vector3 up = Vector3.up;
-            Vector3 right = _mainCamera.transform.right;
-            Vector3 forward = Vector3.Cross(right, up);
+            _yaw += _lookInput.x * _lookSensitivity;
+            _pitch = Mathf.Clamp(_pitch - _lookInput.y * _lookSensitivity, _pitchMin, _pitchMax);
+
+            Quaternion yawRotation = Quaternion.Euler(0f, _yaw, 0f);
+            _cameraHolder.rotation = yawRotation * Quaternion.Euler(_pitch, 0f, 0f);
+
+            Vector3 forward = yawRotation * Vector3.forward;
+            Vector3 right = yawRotation * Vector3.right;
             Vector3 moveInput = forward * _moveInput.y + right * _moveInput.x;
             //Debug.Log(moveInput);
             _characterMovement.SetMoveInput(moveInput);
+            _characterMovement.SetLookDirection(forward);
         }
     }
 
