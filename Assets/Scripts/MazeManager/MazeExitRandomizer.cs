@@ -11,6 +11,17 @@ public class MazeExitRandomizer : MonoBehaviour
     // Cosmyth - Read-only access to the exit points so other systems (e.g. MazeRoutePoint)
     // can resolve a dragged-in MazeExitPoint reference back to its index. No behavior change.
     public MazeExitPoint[] ExitPoints => exitPoints;
+    private void Awake()
+    {
+        GameObject[] exitObjects = GameObject.FindGameObjectsWithTag("Exit");
+
+        exitPoints = new MazeExitPoint[exitObjects.Length];
+
+        for (int i = 0; i < exitObjects.Length; i++)
+        {
+            exitPoints[i] = exitObjects[i].GetComponent<MazeExitPoint>();
+        }
+    }
 
     // Randomly selects one exit point to open and closes all others
     public void RandomizeExit()
