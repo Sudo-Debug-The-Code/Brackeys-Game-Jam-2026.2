@@ -433,50 +433,6 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
---- !u!1 &2109745643 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 4345509530210692141, guid: 0fb6701965ccb174e83f5513cae5c154, type: 3}
-  m_PrefabInstance: {fileID: 606883005676939013}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &2109745645 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 5309402852241483339, guid: 0fb6701965ccb174e83f5513cae5c154, type: 3}
-  m_PrefabInstance: {fileID: 606883005676939013}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2109745643}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 41fefd6d86466394baef402891d9dde8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CharacterMovement
---- !u!114 &2109745650
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2109745643}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 48b64e3ae20981d4d99e6a776664b6b8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GameEventListener
-  Event: {fileID: 11400000, guid: b30dec31d1a22d44caa330ae71a05c02, type: 2}
-  Response:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 2109745645}
-        m_TargetAssemblyTypeName: CharacterMovement, Assembly-CSharp
-        m_MethodName: OnImpairmentOne
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
 --- !u!1001 &606883005676939013
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -532,10 +488,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 4345509530210692141, guid: 0fb6701965ccb174e83f5513cae5c154, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 2109745650}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 0fb6701965ccb174e83f5513cae5c154, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
