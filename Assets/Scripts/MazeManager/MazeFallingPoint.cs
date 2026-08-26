@@ -21,9 +21,6 @@ public class MazeFallingPoint : MonoBehaviour
     [Tooltip("Event raised when this point's floor collapses due to wrong route selection.")]
     [SerializeField] private CosmythMazeCollapseEvent mazeCollapseEvent;
 
-    [Tooltip("Event raised to trigger player impairment when floor collapses.")]
-    [SerializeField] private GameEvent onImpairmentOne;
-
     private bool hasTriggered;
     private Collider triggerCollider;
 
@@ -49,7 +46,7 @@ public class MazeFallingPoint : MonoBehaviour
 
         hasTriggered = true;
 
-        if (targetExit != mazeManager.CurrentExitPoint)
+        if (targetExit.Exit != mazeManager.CurrentExitID)
         {
             // Wrong route detected - collapse this floor
             gameObject.SetActive(false);
@@ -58,26 +55,34 @@ public class MazeFallingPoint : MonoBehaviour
             if (mazeCollapseEvent != null)
                 mazeCollapseEvent.Raise(collapsePointID);
 
-            // Raise the impairment event to affect the player
-            if (onImpairmentOne != null)
-                onImpairmentOne.Raise();
+            if (targetExit.Exit != mazeManager.CurrentExitID)
+            {
+                // Wrong route detected - collapse this floor
+                gameObject.SetActive(false);
+
+                // Tell the MazeManager that the player fell.
+                if (mazeCollapseEvent != null)
+                    mazeCollapseEvent.Raise(collapsePointID);
+
+                mazeManager.PlayerFell();
+            }
         }
     }
 
-    /// <summary>
-    /// Returns this falling point's CollapsePointID.
-    /// Used by MazeCollapseEventListener to identify matching points.
-    /// </summary>
+
+    // Returns this falling point's CollapsePointID.
+    // Used by MazeCollapseEventListener to identify matching points.
+
     public int GetCollapsePointID()
     {
         return collapsePointID;
     }
 
-    /// <summary>
-    /// Disables only the trigger collider component.
-    /// Called by MazeCollapseEventListener for matching points on other layers
-    /// to prevent re-triggering without hiding the physical floor.
-    /// </summary>
+
+    // Disables only the trigger collider component.
+    // Called by MazeCollapseEventListener for matching points on other layers
+    // to prevent re-triggering without hiding the physical floor.
+ 
     public void DisableTriggerCollider()
     {
         if (triggerCollider != null)
@@ -96,7 +101,7 @@ public class MazeFallingPoint : MonoBehaviour
         }
 
         Debug.Log(
-            targetExit == mazeManager.CurrentExitPoint
+            targetExit.Exit == mazeManager.CurrentExitID
                 ? "SAFE ROUTE"
                 : "WRONG ROUTE - COLLAPSE"
         );
