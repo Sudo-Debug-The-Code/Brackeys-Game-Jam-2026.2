@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 6046342057132198740}
   m_Layer: 0
   m_Name: FloorTrap
-  m_TagString: Untagged
+  m_TagString: Trap
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -70,6 +70,9 @@ MonoBehaviour:
   targetExit: {fileID: 0}
   mazeManager: {fileID: 0}
   triggerOnce: 1
+  collapsePointID: 1
+  mazeCollapseEvent: {fileID: 0}
+  onImpairmentOne: {fileID: 0}
 --- !u!1 &9014766134272570865
 GameObject:
   m_ObjectHideFlags: 0

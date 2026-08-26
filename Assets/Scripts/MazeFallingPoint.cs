@@ -15,7 +15,22 @@ public class MazeFallingPoint : MonoBehaviour
     [Tooltip("If enabled, this point only reacts the first time the player enters it.")]
     [SerializeField] private bool triggerOnce = true;
 
+    [Tooltip("Identies for collapse points, increment the Id manually for every new traps but for corresponding maze layer traps keep it same.")]
+    [SerializeField] private int collapsePointID;
+
+    [Tooltip("Event raised when this point's floor collapses due to wrong route selection.")]
+    [SerializeField] private CosmythMazeCollapseEvent mazeCollapseEvent;
+
+    [Tooltip("Event raised to trigger player impairment when floor collapses.")]
+    [SerializeField] private GameEvent onImpairmentOne;
+
     private bool hasTriggered;
+    private Collider triggerCollider;
+
+    private void Awake()
+    {
+        triggerCollider = GetComponent<Collider>();
+    }
 
     // Using trigger to decide collapse the floor.
     private void OnTriggerEnter(Collider other)
@@ -36,8 +51,37 @@ public class MazeFallingPoint : MonoBehaviour
 
         if (targetExit != mazeManager.CurrentExitPoint)
         {
+            // Wrong route detected - collapse this floor
             gameObject.SetActive(false);
+
+            // Raise the maze collapse event so other layers can respond
+            if (mazeCollapseEvent != null)
+                mazeCollapseEvent.Raise(collapsePointID);
+
+            // Raise the impairment event to affect the player
+            if (onImpairmentOne != null)
+                onImpairmentOne.Raise();
         }
+    }
+
+    /// <summary>
+    /// Returns this falling point's CollapsePointID.
+    /// Used by MazeCollapseEventListener to identify matching points.
+    /// </summary>
+    public int GetCollapsePointID()
+    {
+        return collapsePointID;
+    }
+
+    /// <summary>
+    /// Disables only the trigger collider component.
+    /// Called by MazeCollapseEventListener for matching points on other layers
+    /// to prevent re-triggering without hiding the physical floor.
+    /// </summary>
+    public void DisableTriggerCollider()
+    {
+        if (triggerCollider != null)
+            triggerCollider.enabled = false;
     }
 
     // purpose : debugging code can be removed later.

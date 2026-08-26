@@ -10,7 +10,19 @@ public class MazeManager : MonoBehaviour
     public MazeExitPoint CurrentExitPoint { get; private set; }
 
     [SerializeField] private MazeExitRandomizer mazeRandomizer;
+    private MazeFallingPoint[] fallingPoints;
 
+    private void Awake()
+    {
+        GameObject[] trapPoints = GameObject.FindGameObjectsWithTag("Trap");
+
+        fallingPoints = new MazeFallingPoint[trapPoints.Length];
+
+        for (int i = 0; i < trapPoints.Length; i++)
+        {
+            fallingPoints[i] = trapPoints[i].GetComponent<MazeFallingPoint>();
+        }
+    }
     private void Start()
     {
         mazeRandomizer.RandomizeExit();

@@ -1,16 +1,24 @@
+using System.Collections.Generic;
 using UnityEngine;
+
 /// <summary>
-/// This class is responsible for randomizing the exit point in a maze. It randomly selects one exit point to open and closes all others at the start of the game.
+/// Randomly selects one logical maze exit.
+/// Each logical exit can exist on multiple maze layers.
+/// All physical exit points with the selected Exit ID are opened.
 /// </summary>
 public class MazeExitRandomizer : MonoBehaviour
 {
-    [SerializeField] private MazeExitPoint[] exitPoints;    // Array of exit points in the maze
+    [SerializeField] private MazeExitPoint[] exitPoints;
 
-    public int CurrentExitIndex { get; private set; }  // Property to hold the index of the current exit point
+    // The selected logical exit ID.
+    public int CurrentExitID { get; private set; }
 
-    // Cosmyth - Read-only access to the exit points so other systems (e.g. MazeRoutePoint)
-    // can resolve a dragged-in MazeExitPoint reference back to its index. No behavior change.
+    // Kept for compatibility with existing code.
+    public int CurrentExitIndex { get; private set; }
+
+    // All physical exit points found in the scene.
     public MazeExitPoint[] ExitPoints => exitPoints;
+
     private void Awake()
     {
         GameObject[] exitObjects = GameObject.FindGameObjectsWithTag("Exit");
@@ -23,17 +31,57 @@ public class MazeExitRandomizer : MonoBehaviour
         }
     }
 
-    // Randomly selects one exit point to open and closes all others
+    /// <summary>
+    /// Randomly selects one logical exit ID and opens every
+    /// physical exit with that ID.
+    /// </summary>
     public void RandomizeExit()
     {
-        // Initially Close all exit points at the start of the game
-        foreach (var exitPoint in exitPoints)
+        if (exitPoints == null || exitPoints.Length == 0)
         {
-            exitPoint.Close();
+            Debug.LogError("MazeExitRandomizer: No exit points found.");
+            return;
         }
-        // Then Randomly select one exit point to open
-        int randomIndex = Random.Range(0, exitPoints.Length);
-        exitPoints[randomIndex].Open();
+
+        // Collect unique logical exit IDs.
+        HashSet<int> exitIDs = new HashSet<int>();
+
+        foreach (MazeExitPoint exitPoint in exitPoints)
+        {
+            if (exitPoint != null)
+                exitIDs.Add(exitPoint.Exit);
+        }
+
+        if (exitIDs.Count == 0)
+        {
+            Debug.LogError("MazeExitRandomizer: No valid exit IDs found.");
+            return;
+        }
+
+        // Pick one logical exit.
+        int[] ids = new int[exitIDs.Count];
+        exitIDs.CopyTo(ids);
+
+        int randomIndex = Random.Range(0, ids.Length);
+        CurrentExitID = ids[randomIndex];
+
+        // Keep this for compatibility.
         CurrentExitIndex = randomIndex;
+
+        // Close everything first.
+        foreach (MazeExitPoint exitPoint in exitPoints)
+        {
+            if (exitPoint != null)
+                exitPoint.Close();
+        }
+
+        // Open every physical exit belonging to the selected logical exit.
+        foreach (MazeExitPoint exitPoint in exitPoints)
+        {
+            if (exitPoint != null && exitPoint.Exit == CurrentExitID)
+            {
+                exitPoint.Open();
+            }
+        }
     }
 }
