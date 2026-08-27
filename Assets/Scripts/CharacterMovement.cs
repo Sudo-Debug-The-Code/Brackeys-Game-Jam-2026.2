@@ -1,5 +1,7 @@
-using UnityEngine;
 using System.Collections;
+using UnityEngine;
+using UnityEngine.AI;
+using UnityEngine.UIElements;
 
 [RequireComponent(typeof(Rigidbody))]
 public class CharacterMovement : MonoBehaviour
@@ -26,10 +28,12 @@ public class CharacterMovement : MonoBehaviour
     public Vector2 RawMoveInput;
 
     private Rigidbody _rigidbody;
+    private NavMeshAgent _navMeshAgent;
     private float _lastGroundedTime = -Mathf.Infinity;
 
     private float _defaultGravity;
     private bool _didMoveInput = false;
+    private bool _invertControl = false;
 
     public Vector3 Velocity
     {
@@ -40,15 +44,20 @@ public class CharacterMovement : MonoBehaviour
     public void Awake()
     {
         _rigidbody = GetComponent<Rigidbody>();
+        _navMeshAgent = GetComponent<NavMeshAgent>();
         _rigidbody.constraints = RigidbodyConstraints.FreezeRotation;
         _rigidbody.interpolation = RigidbodyInterpolation.Interpolate;
         _rigidbody.useGravity = false;
+
+        _navMeshAgent.updatePosition = false;
+        _navMeshAgent.updateRotation = false;
 
         LookDirection = transform.forward;
     }
 
     public void SetMoveInput(Vector3 input)
     {
+        if (_invertControl) input = -input;
         Vector3 flattened = input.Flatten();
         MoveInput = Vector3.ClampMagnitude(flattened, 1f);
         LocalMoveInput = transform.InverseTransformDirection(MoveInput);
@@ -58,6 +67,26 @@ public class CharacterMovement : MonoBehaviour
     {
         if (direction.magnitude < 0.05f) return;
         LookDirection = direction.Flatten().normalized;
+    }
+
+    public bool MoveTo(Vector3 pos)
+    {
+        if(PositionReached(pos)) return true;
+
+        _navMeshAgent.SetDestination(pos);
+        return false;
+    }
+
+    public bool PositionReached(Vector3 pos)
+    {
+        Vector3 myPos = transform.position.Flatten();
+        return Vector3.Distance(myPos, pos) < MovementAttributes.StoppingDistance;
+    }
+
+    public void Stop()
+    {
+        _navMeshAgent.ResetPath();
+        SetMoveInput(Vector3.zero);
     }
 
     public void StartJump()
@@ -77,6 +106,18 @@ public class CharacterMovement : MonoBehaviour
 
     private void FixedUpdate()
     {
+        if (_navMeshAgent.hasPath && _navMeshAgent.path.corners.Length > 1)
+        {
+            Vector3 point = _navMeshAgent.path.corners[1];
+            Vector3 pathDirection = (point - transform.position).normalized;
+            SetMoveInput(pathDirection);
+            SetLookDirection(pathDirection);
+
+            if (PositionReached(_navMeshAgent.destination)) Stop();
+        }
+
+        _navMeshAgent.nextPosition = transform.position;
+
         Vector3 input = MoveInput;
         if (ForcedMovement > 0f) input = transform.forward * ForcedMovement;
         Vector3 right = Vector3.Cross(transform.up, input);
@@ -135,10 +176,16 @@ public class CharacterMovement : MonoBehaviour
         return false;
     }
 
-    public void OnImpairmentOne()
+    public void OnImpairmentSlow()
     {
         MoveSpeedMultiplier = 0.5f;
         Debug.Log("Impairment One");
+    }
+
+    public void OnImpairmentConfuse()
+    {
+        _invertControl = true;
+        Debug.Log("Impairment Two");
     }
 
     private void OnDrawGizmosSelected()

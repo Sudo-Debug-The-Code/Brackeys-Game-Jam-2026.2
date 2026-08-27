@@ -10,5 +10,5 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8834643c78fe48f48a714084cd4e4a13, type: 3}
-  m_Name: OnImpairmentOne
+  m_Name: OnImpairmentSlow
   m_EditorClassIdentifier: Assembly-CSharp::GameEvent
