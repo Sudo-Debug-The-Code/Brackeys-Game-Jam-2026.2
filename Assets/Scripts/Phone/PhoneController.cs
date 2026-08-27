@@ -11,12 +11,20 @@ public class PhoneController : MonoBehaviour, IInteractable
     private void Start()
     {
         PhoneTrigger.OnPhoneTriggerEnter += SetMessage;
+        PlayerInteraction.OnCheckPhoneInput += MovePhone;
     }
 
     public void Interact()
     {
-        MovePhoneToFront();
+        PickupPhone();
     }
+
+    private void PickupPhone()
+    {
+        GameStateManager.Instance.State.HasPhone = true;
+        GameStateManager.Instance.SaveState();
+    }
+    
 
     public void Ring()
     {
@@ -25,13 +33,14 @@ public class PhoneController : MonoBehaviour, IInteractable
 
     private void SetMessage(string message)
     {
+        Debug.Log($"Should get triggered with message: {message}");
         _message = message;
         _phoneMessageArea.text = _message;
         
         AudioManager.Instance.PlaySFX(AudioManager.Instance.Phone_Message);
     }
 
-    private void MovePhoneToFront()
+    private void MovePhone(bool isPhonePicked)
     {
         // Hand Movement to set the phone
     }

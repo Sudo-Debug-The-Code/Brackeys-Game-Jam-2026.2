@@ -231,6 +231,73 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1658683550}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &203848988
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 203848990}
+  - component: {fileID: 203848989}
+  - component: {fileID: 203848991}
+  m_Layer: 0
+  m_Name: FirstTrigger
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &203848989
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 203848988}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4b44bc2bf1434ba0a49b0e8fc7254e20, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PhoneTrigger
+  _message: Look at left
+--- !u!4 &203848990
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 203848988}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 1.30707, y: -0, z: 4.60831}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &203848991
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 203848988}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 5, y: 5, z: 5}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &626148747
 GameObject:
   m_ObjectHideFlags: 0
@@ -588,11 +655,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3273175572055477552, guid: 0fb6701965ccb174e83f5513cae5c154, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.32891
+      value: 0.87
       objectReference: {fileID: 0}
     - target: {fileID: 3273175572055477552, guid: 0fb6701965ccb174e83f5513cae5c154, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -1.253
+      value: -2.49
       objectReference: {fileID: 0}
     - target: {fileID: 3273175572055477552, guid: 0fb6701965ccb174e83f5513cae5c154, type: 3}
       propertyPath: m_LocalRotation.w
@@ -622,15 +689,47 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4345509530210692141, guid: 0fb6701965ccb174e83f5513cae5c154, type: 3}
+      propertyPath: m_TagString
+      value: Player
+      objectReference: {fileID: 0}
     - target: {fileID: 7769282298432680090, guid: 0fb6701965ccb174e83f5513cae5c154, type: 3}
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
+    - target: {fileID: 7769282298432680090, guid: 0fb6701965ccb174e83f5513cae5c154, type: 3}
+      propertyPath: m_TagString
+      value: Untagged
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7769282298432680090, guid: 0fb6701965ccb174e83f5513cae5c154, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1151227003}
   m_SourcePrefab: {fileID: 100100000, guid: 0fb6701965ccb174e83f5513cae5c154, type: 3}
+--- !u!1 &1151227002 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7769282298432680090, guid: 0fb6701965ccb174e83f5513cae5c154, type: 3}
+  m_PrefabInstance: {fileID: 1151227001}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1151227003
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1151227002}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6580f5ab93064357a7e7497b9e60b3cb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerInteraction
+  _interactionDistance: 3
+  _interactionMask:
+    serializedVersion: 2
+    m_Bits: 0
 --- !u!1 &1215778964
 GameObject:
   m_ObjectHideFlags: 0
@@ -688,7 +787,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: OSFOOOJDFOJODJOFJTbndjcbjxbcjdbvjbdjkvnkdnkjvnknvv
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -777,6 +876,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1658683550}
+  - component: {fileID: 1658683551}
   m_Layer: 0
   m_Name: Phone
   m_TagString: Untagged
@@ -801,6 +901,19 @@ Transform:
   - {fileID: 912601308}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1658683551
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1658683549}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3a384a6cefd1413ea9ab046037d240af, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PhoneController
+  _phoneMessageArea: {fileID: 1215778966}
 --- !u!1 &1790159025
 GameObject:
   m_ObjectHideFlags: 0
@@ -982,3 +1095,4 @@ SceneRoots:
   - {fileID: 1866610135}
   - {fileID: 1658683550}
   - {fileID: 1151227001}
+  - {fileID: 203848990}
