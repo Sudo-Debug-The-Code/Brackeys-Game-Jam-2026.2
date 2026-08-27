@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 3562429877188603888}
   - component: {fileID: 1871691891823527315}
   - component: {fileID: 6234515336119990437}
+  - component: {fileID: 7334620748757020750}
   m_Layer: 0
   m_Name: MazeManager
   m_TagString: Untagged
@@ -62,3 +63,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MazeManager
   mazeRandomizer: {fileID: 1871691891823527315}
+  onImpairmentOne: {fileID: 11400000, guid: b30dec31d1a22d44caa330ae71a05c02, type: 2}
+  onImpairmentTwo: {fileID: 0}
+  onImpairmentThree: {fileID: 0}
+--- !u!114 &7334620748757020750
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1520358278370861231}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fc13fb84e1b53864b8a5bb79e76e96a4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CosmythMazeCollapseEventListener
+  collapseEvent: {fileID: 11400000, guid: 9b0e2747e6949c443af261c9b56c040e, type: 2}
