@@ -8,6 +8,7 @@ public class MazeExitPoint : MonoBehaviour
 {
     [SerializeField] private GameObject exit;
     [SerializeField] private GameObject wall;
+    public int Exit;
 
     public void Open()
     {

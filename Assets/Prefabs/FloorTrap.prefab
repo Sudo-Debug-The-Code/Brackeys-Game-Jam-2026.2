@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 6046342057132198740}
   m_Layer: 0
   m_Name: FloorTrap
-  m_TagString: Untagged
+  m_TagString: Trap
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -26,9 +26,9 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8939326490845174349}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -0.491, y: 3, z: -0.518}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 2, y: 1, z: 2}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 8797038999082171489}
@@ -70,6 +70,8 @@ MonoBehaviour:
   targetExit: {fileID: 0}
   mazeManager: {fileID: 0}
   triggerOnce: 1
+  collapsePointID: 3
+  mazeCollapseEvent: {fileID: 11400000, guid: 9b0e2747e6949c443af261c9b56c040e, type: 2}
 --- !u!1 &9014766134272570865
 GameObject:
   m_ObjectHideFlags: 0
