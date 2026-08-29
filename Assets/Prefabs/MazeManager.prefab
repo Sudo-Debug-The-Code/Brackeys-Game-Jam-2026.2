@@ -63,9 +63,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MazeManager
   mazeRandomizer: {fileID: 1871691891823527315}
-  onImpairmentOne: {fileID: 11400000, guid: b30dec31d1a22d44caa330ae71a05c02, type: 2}
-  onImpairmentTwo: {fileID: 0}
-  onImpairmentThree: {fileID: 0}
+  onImpairmentSlow: {fileID: 11400000, guid: 1dd4b691f51214d46b796e0aba31a784, type: 2}
+  onImpairmentConfuse: {fileID: 11400000, guid: 0e046d34d7e02144cb798ee2f8e6954b, type: 2}
+  onDeath: {fileID: 11400000, guid: d95dc1082077c2340bb57eb3e8a0c833, type: 2}
 --- !u!114 &7334620748757020750
 MonoBehaviour:
   m_ObjectHideFlags: 0
