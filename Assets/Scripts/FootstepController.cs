@@ -1,40 +1,44 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(AudioSource))]
 public class FootstepController : MonoBehaviour
 {
-    [Header("Input")]
-    [SerializeField] private InputActionReference moveAction;
-
-    [Header("Ground Check")]
-    [SerializeField] private float groundCheckDistance = 1.1f;
-    [SerializeField] private LayerMask groundLayer;
-
     [Header("Audio")]
     [SerializeField] private AudioClip[] footsteps;
-    [SerializeField] private float stepInterval = 0.5f;
-    [SerializeField] private float volume = 0.6f;
 
-    [Header("Pitch")]
+    [Header("Movement")]
+    [SerializeField] private float minimumSpeed = 0.1f;
+    [SerializeField] private float stepInterval = 0.5f;
+
+    [Header("Ground Check")]
+    [SerializeField] private float groundCheckDistance = 1.2f;
+
+    [Header("Sound")]
+    [SerializeField] private float volume = 0.6f;
     [SerializeField] private float minPitch = 0.95f;
     [SerializeField] private float maxPitch = 1.05f;
 
     private AudioSource audioSource;
+    private Vector3 previousPosition;
     private float timer;
     private int previousClip = -1;
 
     private void Awake()
     {
         audioSource = GetComponent<AudioSource>();
+        previousPosition = transform.position;
     }
 
     private void Update()
     {
-        Vector2 moveInput = moveAction.action.ReadValue<Vector2>();
+        Vector3 movement = transform.position - previousPosition;
+        movement.y = 0f;
 
-        bool isMoving = moveInput.sqrMagnitude > 0.01f;
-        bool isGrounded = Physics.Raycast(transform.position, Vector3.down, groundCheckDistance, groundLayer);
+        float speed = movement.magnitude / Mathf.Max(Time.deltaTime, 0.0001f);
+        previousPosition = transform.position;
+
+        bool isMoving = speed > minimumSpeed;
+        bool isGrounded = Physics.Raycast(transform.position + Vector3.up * 0.1f, Vector3.down, groundCheckDistance);
 
         if (!isMoving || !isGrounded)
         {
