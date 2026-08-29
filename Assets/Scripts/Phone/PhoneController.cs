@@ -11,7 +11,6 @@ public class PhoneController : MonoBehaviour, IInteractable
     private void Start()
     {
         PhoneTrigger.OnPhoneTriggerEnter += SetMessage;
-        PlayerInteraction.OnCheckPhoneInput += MovePhone;
     }
 
     public void Interact()
@@ -37,13 +36,9 @@ public class PhoneController : MonoBehaviour, IInteractable
         _message = message;
         _phoneMessageArea.text = _message;
         
-        AudioManager.Instance.PlaySFX(AudioManager.Instance.Phone_Message);
+        //AudioManager.Instance.PlaySFX(AudioManager.Instance.Phone_Message);
     }
 
-    private void MovePhone(bool isPhonePicked)
-    {
-        // Hand Movement to set the phone
-    }
 
     private void OnDestroy()
     {
