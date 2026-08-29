@@ -36,6 +36,8 @@ public class CharacterMovement : MonoBehaviour
     private bool _invertControl = false;
     private bool _isTouchingPlayer = false;
 
+    private Coroutine _speedBoostCoroutine;
+
     public Vector3 Velocity
     {
         get => _rigidbody.linearVelocity;
@@ -106,6 +108,29 @@ public class CharacterMovement : MonoBehaviour
     {
         _navMeshAgent.ResetPath();
         SetMoveInput(Vector3.zero);
+    }
+
+
+    public void SpeedBoost()
+    {
+        if(_speedBoostCoroutine != null) StopCoroutine(_speedBoostCoroutine);
+        _speedBoostCoroutine = StartCoroutine(StartSpeedBoost());
+    }
+
+    private IEnumerator StartSpeedBoost()
+    {
+        float defaultSpeed = MoveSpeedMultiplier;
+        float timer = 0f;
+
+        MoveSpeedMultiplier *= _movementAttributes.SpeedBoostMultiplier;
+
+        while (timer < _movementAttributes.SpeedBoostDuration)
+        {
+            timer += Time.deltaTime;
+            yield return null;
+        }
+
+        MoveSpeedMultiplier = defaultSpeed;
     }
 
     public void StartJump()

@@ -43,8 +43,11 @@ MonoBehaviour:
   OcclusionMask:
     serializedVersion: 2
     m_Bits: 1
-  DetectionTime: 1
+  DetectionTime: 2
   SearchSpeedMultiplier: 0.7
-  SearchThreshold: 0.25
+  SearchThreshold: 0.4
   SearchTime: 5
-  ChaseSpeedMultiplier: 1
+  ChaseSpeedMultiplier: 1.3
+  ChaseTime: 10
+  AttackRange: 2.5
+  AttackCoolDown: 5
