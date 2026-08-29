@@ -12,9 +12,9 @@ public class MazeManager : MonoBehaviour
     [SerializeField] private MazeExitRandomizer mazeRandomizer;
 
     [Header("Impairment Events")]
-    [SerializeField] private GameEvent onImpairmentOne;
-    [SerializeField] private GameEvent onImpairmentTwo;
-    [SerializeField] private GameEvent onImpairmentThree;
+    [SerializeField] private GameEvent onImpairmentSlow;
+    [SerializeField] private GameEvent onImpairmentConfuse;
+    [SerializeField] private GameEvent onDeath;
 
     private void Start()
     {
@@ -25,7 +25,7 @@ public class MazeManager : MonoBehaviour
     public void PlayerFell()
     {
         // Move to the next layer, but never go beyond Layer 3.
-        if (CurrentLayer < 3)
+        if (CurrentLayer < 4)
         {
             CurrentLayer++;
         }
@@ -34,20 +34,21 @@ public class MazeManager : MonoBehaviour
         {
             case 2:
                 // First fall: Layer 1 -> Layer 2
-                if (onImpairmentOne != null)
-                    onImpairmentOne.Raise();
+                if (onImpairmentSlow != null)
+                    onImpairmentSlow.Raise();
                 break;
 
             case 3:
                 // Second fall: Layer 2 -> Layer 3
-                if (onImpairmentTwo != null)
-                    onImpairmentTwo.Raise();
+                if (onImpairmentConfuse != null)
+                    onImpairmentConfuse.Raise();
                 break;
 
             default:
                 // Third fall and any later mistake on Layer 3.
-                if (onImpairmentThree != null)
-                    onImpairmentThree.Raise();
+                if (onDeath != null)
+                    onDeath.Raise();
+                Debug.Log("Player Death event called");
                 break;
         }
     }
