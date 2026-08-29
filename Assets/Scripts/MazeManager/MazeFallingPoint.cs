@@ -37,8 +37,13 @@ public class MazeFallingPoint : MonoBehaviour
         if (!other.CompareTag("Player"))
             return;
 
+        Debug.Log("triggred");
         if (triggerOnce && hasTriggered)
+        {
+            Debug.Log("trigger once and has triggered already");
             return;
+        }
+
 
         if (mazeManager == null)
             return;
@@ -46,12 +51,16 @@ public class MazeFallingPoint : MonoBehaviour
         // Normal trap needs a target exit.
         // Static trap does not.
         if (!alwaysActive && targetExit == null)
+        {
+            Debug.Log("nothing");
             return;
+        }
         hasTriggered = true;
         bool shouldCollapse = alwaysActive || targetExit.Exit != mazeManager.CurrentExitID;
-
+        Debug.Log($"should collapse :{shouldCollapse}");
         if (shouldCollapse)
         {
+            Debug.Log("Gameobject disabled");
             gameObject.SetActive(false);
 
             if (mazeCollapseEvent != null)
