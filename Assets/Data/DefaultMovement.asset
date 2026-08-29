@@ -15,6 +15,7 @@ MonoBehaviour:
   Speed: 5
   Acceleration: 10
   TurnSpeed: 50
+  StoppingDistance: 3
   Gravity: -20
   JumpHeight: 2
   AirControl: 0.1
