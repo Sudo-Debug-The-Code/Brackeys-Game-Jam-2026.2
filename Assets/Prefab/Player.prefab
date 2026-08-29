@@ -46,9 +46,11 @@ GameObject:
   - component: {fileID: 1242565727102817377}
   - component: {fileID: 7493887227586797503}
   - component: {fileID: 5309402852241483339}
+  - component: {fileID: 763539100988753114}
   - component: {fileID: 6079616689157144950}
   - component: {fileID: 3783496719344415176}
   - component: {fileID: 4150620224893325432}
+  - component: {fileID: 3304729669259987663}
   m_Layer: 6
   m_Name: Character
   m_TagString: Player
@@ -195,6 +197,19 @@ MonoBehaviour:
   _orientation: {fileID: 4383192698967589061}
   _raycastTransform: {fileID: 2395616534914692121}
   RawMoveInput: {x: 0, y: 0}
+--- !u!114 &763539100988753114
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4345509530210692141}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e10355c97c415014ab4b55f580bd8482, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Health
+  health: 100
 --- !u!114 &6079616689157144950
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -213,7 +228,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 5309402852241483339}
         m_TargetAssemblyTypeName: CharacterMovement, Assembly-CSharp
-        m_MethodName: OnImpairmentOne
+        m_MethodName: OnImpairmentSlow
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -272,7 +287,35 @@ NavMeshAgent:
   m_Height: 2
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
-  m_ObstacleAvoidanceType: 4
+  m_ObstacleAvoidanceType: 0
+--- !u!114 &3304729669259987663
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4345509530210692141}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 48b64e3ae20981d4d99e6a776664b6b8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameEventListener
+  Event: {fileID: 11400000, guid: 0903522d0cc36764b978e492d6f876f6, type: 2}
+  Response:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 763539100988753114}
+        m_TargetAssemblyTypeName: Health, Assembly-CSharp
+        m_MethodName: OnDamageTaken
+        m_Mode: 3
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 15
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &4546202927046645172
 GameObject:
   m_ObjectHideFlags: 0
@@ -381,7 +424,7 @@ MonoBehaviour:
     m_Bits: 1
   m_VolumeTrigger: {fileID: 0}
   m_VolumeFrameworkUpdateModeOption: 2
-  m_RenderPostProcessing: 0
+  m_RenderPostProcessing: 1
   m_Antialiasing: 0
   m_AntialiasingQuality: 2
   m_StopNaN: 0
