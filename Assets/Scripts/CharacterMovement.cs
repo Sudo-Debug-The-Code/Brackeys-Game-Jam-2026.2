@@ -34,6 +34,7 @@ public class CharacterMovement : MonoBehaviour
     private float _defaultGravity;
     private bool _didMoveInput = false;
     private bool _invertControl = false;
+    private bool _isTouchingPlayer = false;
 
     public Vector3 Velocity
     {
@@ -73,7 +74,10 @@ public class CharacterMovement : MonoBehaviour
     {
         if(PositionReached(pos)) return true;
 
-        _navMeshAgent.SetDestination(pos);
+        if (Vector3.Distance(_navMeshAgent.destination, pos) > 0.1f)
+        {
+            _navMeshAgent.SetDestination(pos);
+        }
         return false;
     }
 
@@ -82,6 +86,21 @@ public class CharacterMovement : MonoBehaviour
         Vector3 myPos = transform.position.Flatten();
         return Vector3.Distance(myPos, pos) < MovementAttributes.StoppingDistance;
     }
+
+    private void OnCollisionStay(Collision collision)
+    {
+        if (!collision.gameObject.CompareTag("Player")) return;
+        _isTouchingPlayer = true;
+    }
+
+    private void OnCollisionExit(Collision collision)
+    {
+        if (!collision.gameObject.CompareTag("Player")) return;
+        _isTouchingPlayer = false;
+    }
+
+
+
 
     public void Stop()
     {
@@ -106,17 +125,35 @@ public class CharacterMovement : MonoBehaviour
 
     private void FixedUpdate()
     {
-        if (_navMeshAgent.hasPath && _navMeshAgent.path.corners.Length > 1)
+        if (_navMeshAgent.hasPath)
         {
-            Vector3 point = _navMeshAgent.path.corners[1];
-            Vector3 pathDirection = (point - transform.position).normalized;
-            SetMoveInput(pathDirection);
-            SetLookDirection(pathDirection);
+            Vector3 desiredDir = _navMeshAgent.desiredVelocity;
+            desiredDir.y = 0f;
+
+            if (desiredDir.magnitude > 0.3f)
+            {
+                Vector3 normalizedDir = desiredDir.normalized;
+                SetMoveInput(normalizedDir);
+                SetLookDirection(normalizedDir);
+            }
+
 
             if (PositionReached(_navMeshAgent.destination)) Stop();
         }
 
-        _navMeshAgent.nextPosition = transform.position;
+        if (NavMesh.SamplePosition(transform.position, out NavMeshHit hit, 1f, NavMesh.AllAreas))
+        {
+            _navMeshAgent.nextPosition = hit.position;
+        }
+
+
+
+        if (_isTouchingPlayer)
+        {
+            Vector3 horizontal = Velocity;
+            horizontal.y = 0f;
+            Velocity -= horizontal;
+        }
 
         Vector3 input = MoveInput;
         if (ForcedMovement > 0f) input = transform.forward * ForcedMovement;
@@ -131,7 +168,7 @@ public class CharacterMovement : MonoBehaviour
         acceleration += GroundNormal * MovementAttributes.Gravity;
         Debug.DrawRay(transform.position, GroundNormal);
         Debug.DrawRay(transform.position, forward);
-        _rigidbody.AddForce(acceleration);
+        _rigidbody.AddForce(acceleration, ForceMode.Acceleration);
 
         if(IsGrounded || MovementAttributes.AirTurning)
         {
