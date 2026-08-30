@@ -26,11 +26,6 @@ public class MenuManager : MonoBehaviour
         DontDestroyOnLoad(gameObject);
     }
 
-    private void Start()
-    {
-        Instantiate(_loseUIPrefab, transform);
-    }
-
     public void PlayGame()
     {
         Time.timeScale = 1f;
@@ -39,14 +34,23 @@ public class MenuManager : MonoBehaviour
 
     private void PauseGame()
     {
-        Time.timeScale = 0f;
-        _pauseUI = Instantiate(_pauseUIPrefab, transform);
+        if(_pauseUI==null)
+        {
+            Time.timeScale = 0f;
+            _pauseUI = Instantiate(_pauseUIPrefab, transform);
+            
+            Cursor.lockState = CursorLockMode.None; 
+            Cursor.visible = true;
+        }
     }
 
     public void ResumeGame()
     {
         Time.timeScale = 1f;
         Destroy(_pauseUI);
+        
+        Cursor.lockState = CursorLockMode.Locked; 
+        Cursor.visible = false;
     }
 
     public void LoseGame()
