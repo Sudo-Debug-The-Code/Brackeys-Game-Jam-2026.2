@@ -8,12 +8,6 @@ public class Lever : MonoBehaviour, IInteractable
     [SerializeField] private Transform Gate;
     [SerializeField] private Transform LeverKnob;
 
-    private float initialY;
-
-    private void Start()
-    {
-        initialY = Gate.localPosition.y;
-    }
     public void Interact()
     {
         RotateLever();
@@ -30,8 +24,8 @@ public class Lever : MonoBehaviour, IInteractable
 
     private void RiseGate()
     {
-        float from = isLeverDown ? initialY + 2f : initialY;
-        float to = isLeverDown ? initialY : initialY + 2f;
+        float from = isLeverDown ? 2f : 0f;
+        float to = isLeverDown ? 0f : 2f;
         StartCoroutine(RiseRoutine(Gate, from, to, 1f));
     }
 
