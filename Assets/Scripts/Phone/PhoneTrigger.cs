@@ -4,7 +4,9 @@ using UnityEngine;
 public class PhoneTrigger : MonoBehaviour
 {
     [SerializeField] private string _message;
-    public static Action<string> OnPhoneTriggerEnter;
+    [SerializeField] private string _messenger;
+    
+    public static Action<string, string> OnPhoneTriggerEnter;
     
     private void OnTriggerEnter(Collider collider)
     {
@@ -13,7 +15,7 @@ public class PhoneTrigger : MonoBehaviour
         {
             return;
         }
-        OnPhoneTriggerEnter?.Invoke(_message);
+        OnPhoneTriggerEnter?.Invoke(_message, _messenger);
         
         gameObject.SetActive(false);
     }
