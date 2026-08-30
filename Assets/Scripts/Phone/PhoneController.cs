@@ -11,6 +11,7 @@ public class PhoneController : MonoBehaviour, IInteractable
     private void Start()
     {
         PhoneTrigger.OnPhoneTriggerEnter += SetMessage;
+        Ring();
     }
 
     public void Interact()
@@ -22,10 +23,12 @@ public class PhoneController : MonoBehaviour, IInteractable
     {
         GameStateManager.Instance.State.HasPhone = true;
         GameStateManager.Instance.SaveState();
+        
+        Destroy(gameObject);
     }
     
 
-    public void Ring()
+    private void Ring()
     {
         
     }
