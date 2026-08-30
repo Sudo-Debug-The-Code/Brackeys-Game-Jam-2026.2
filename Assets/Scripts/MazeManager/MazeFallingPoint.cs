@@ -9,6 +9,8 @@ public class MazeFallingPoint : MonoBehaviour
     [Tooltip("The exit this route leads toward.")]
     [SerializeField] private MazeExitPoint targetExit;
 
+    [SerializeField] private bool alwaysActive;
+
     [Tooltip("Reference to the scene's MazeManager.")]
     [SerializeField] private MazeManager mazeManager;
 
@@ -32,47 +34,42 @@ public class MazeFallingPoint : MonoBehaviour
     // Using trigger to decide collapse the floor.
     private void OnTriggerEnter(Collider other)
     {
-        // player tag compare - only works on player
         if (!other.CompareTag("Player"))
             return;
 
-        // if only trigger once is enabled and already triggred, do nothing.
+        Debug.Log("triggred");
         if (triggerOnce && hasTriggered)
-            return;
-
-        // if desired exit or manager is not set, return.
-        if (targetExit == null || mazeManager == null)
-            return;
-
-        hasTriggered = true;
-
-        if (targetExit.Exit != mazeManager.CurrentExitID)
         {
-            // Wrong route detected - collapse this floor
+            Debug.Log("trigger once and has triggered already");
+            return;
+        }
+
+
+        if (mazeManager == null)
+            return;
+
+        // Normal trap needs a target exit.
+        // Static trap does not.
+        if (!alwaysActive && targetExit == null)
+        {
+            Debug.Log("nothing");
+            return;
+        }
+        hasTriggered = true;
+        bool shouldCollapse = alwaysActive || targetExit.Exit != mazeManager.CurrentExitID;
+        Debug.Log($"should collapse :{shouldCollapse}");
+        if (shouldCollapse)
+        {
+            Debug.Log("Gameobject disabled");
             gameObject.SetActive(false);
 
-            // Raise the maze collapse event so other layers can respond
             if (mazeCollapseEvent != null)
                 mazeCollapseEvent.Raise(collapsePointID);
-
-            if (targetExit.Exit != mazeManager.CurrentExitID)
-            {
-                // Wrong route detected - collapse this floor
-                gameObject.SetActive(false);
-
-                // Tell the MazeManager that the player fell.
-                if (mazeCollapseEvent != null)
-                    mazeCollapseEvent.Raise(collapsePointID);
-
-                mazeManager.PlayerFell();
-            }
+            mazeManager.PlayerFell();
         }
     }
-
-
     // Returns this falling point's CollapsePointID.
     // Used by MazeCollapseEventListener to identify matching points.
-
     public int GetCollapsePointID()
     {
         return collapsePointID;
