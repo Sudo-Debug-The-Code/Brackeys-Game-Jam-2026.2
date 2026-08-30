@@ -47,7 +47,10 @@ public class MazeManager : MonoBehaviour
             default:
                 // Third fall and any later mistake on Layer 3.
                 if (onDeath != null)
+                {
                     onDeath.Raise();
+                    MenuManager.Instance?.LoseGame();
+                }
                 Debug.Log("Player Death event called");
                 break;
         }
