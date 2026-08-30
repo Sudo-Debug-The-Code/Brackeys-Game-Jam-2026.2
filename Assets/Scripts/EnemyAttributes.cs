@@ -24,4 +24,9 @@ public class EnemyAttributes : ScriptableObject
 
     [Header("Chasing")]
     public float ChaseSpeedMultiplier = 1f;
+    public float ChaseTime = 10f;
+
+    [Header("Attacking")]
+    public float AttackRange = 2f;
+    public float AttackCoolDown = 5f;
 }

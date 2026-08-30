@@ -8,6 +8,8 @@ public class MovementAttributes : ScriptableObject
     public float Acceleration = 10f;
     public float TurnSpeed = 10f;
     public float StoppingDistance = 0.25f;
+    public float SpeedBoostMultiplier = 1.2f;
+    public float SpeedBoostDuration = 3.0f;
 
     [Header("Airborne")]
     public float Gravity = -20f;
