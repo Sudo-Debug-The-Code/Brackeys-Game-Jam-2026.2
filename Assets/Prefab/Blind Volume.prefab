@@ -50,7 +50,7 @@ MonoBehaviour:
   priority: 0
   blendDistance: 0
   weight: 1
-  sharedProfile: {fileID: 11400000, guid: 8843a2d80dec9144e8a4ed4927e4c795, type: 2}
+  sharedProfile: {fileID: 11400000, guid: ab09877e2e707104187f6f83e2f62510, type: 2}
 --- !u!114 &2539162708245267759
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -64,9 +64,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BlindEffect
   _volume: {fileID: 6025125756444006242}
-  _darkenAmount: -5
-  _fogDensity: 0.05
-  _fogColor: {r: 0, g: 0, b: 0, a: 1}
+  _effectDuration: 5
+  _fadeTime: 3
+  _fogDensity: 0.75
+  _noiseScale: 0.45
+  _noiseOffsetX: 0.45
+  _noiseOffsetY: 0.45
+  _noiseSpeed: 0.45
+  _noiseFade: 0.45
+  _shadowTint: {r: 1, g: 0, b: 0, a: 1}
+  _scanLineVerticalOpacity: 0
+  _scanLineHorizontalOpacity: 0
+  _scanLineVerticalSpeed: -1
+  _scanLineHorizontalSpeed: -1
+  _scanLineStrength: 0
 --- !u!114 &908885671060543877
 MonoBehaviour:
   m_ObjectHideFlags: 0

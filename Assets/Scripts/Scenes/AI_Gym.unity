@@ -744,22 +744,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 2539162708245267759, guid: 2a81804e21805704db2640f9ad6579b9, type: 3}
-      propertyPath: _fogDensity
-      value: 0.75
-      objectReference: {fileID: 0}
-    - target: {fileID: 2539162708245267759, guid: 2a81804e21805704db2640f9ad6579b9, type: 3}
-      propertyPath: _effectDuration
-      value: 5
-      objectReference: {fileID: 0}
     - target: {fileID: 5534018893683937643, guid: 2a81804e21805704db2640f9ad6579b9, type: 3}
       propertyPath: m_Name
       value: Blind Volume
       objectReference: {fileID: 0}
-    - target: {fileID: 6025125756444006242, guid: 2a81804e21805704db2640f9ad6579b9, type: 3}
-      propertyPath: sharedProfile
-      value: 
-      objectReference: {fileID: 11400000, guid: ab09877e2e707104187f6f83e2f62510, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
