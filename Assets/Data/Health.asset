@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: Health
   m_EditorClassIdentifier: Assembly-CSharp::HealthStats
   MaxHealth: 100
-  CurrentHealth: 50
+  CurrentHealth: 0

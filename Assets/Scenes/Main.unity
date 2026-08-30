@@ -8131,6 +8131,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 763539100988753114, guid: 0fb6701965ccb174e83f5513cae5c154, type: 3}
+      propertyPath: _healthStats
+      value: 
+      objectReference: {fileID: 11400000, guid: 619aa767dee5a874ab339db8985d4bd0, type: 2}
     - target: {fileID: 3273175572055477552, guid: 0fb6701965ccb174e83f5513cae5c154, type: 3}
       propertyPath: m_LocalPosition.x
       value: -15.65
