@@ -312,38 +312,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 3304729669259987663, guid: 0fb6701965ccb174e83f5513cae5c154, type: 3}
-      propertyPath: Response.m_PersistentCalls.m_Calls.Array.size
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 3304729669259987663, guid: 0fb6701965ccb174e83f5513cae5c154, type: 3}
-      propertyPath: Response.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3304729669259987663, guid: 0fb6701965ccb174e83f5513cae5c154, type: 3}
-      propertyPath: Response.m_PersistentCalls.m_Calls.Array.data[1].m_Target
-      value: 
-      objectReference: {fileID: 1290053106}
-    - target: {fileID: 3304729669259987663, guid: 0fb6701965ccb174e83f5513cae5c154, type: 3}
-      propertyPath: Response.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 3304729669259987663, guid: 0fb6701965ccb174e83f5513cae5c154, type: 3}
-      propertyPath: Response.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
-      value: SpeedBoost
-      objectReference: {fileID: 0}
-    - target: {fileID: 3304729669259987663, guid: 0fb6701965ccb174e83f5513cae5c154, type: 3}
-      propertyPath: Response.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
-      value: CharacterMovement, Assembly-CSharp
-      objectReference: {fileID: 0}
-    - target: {fileID: 3304729669259987663, guid: 0fb6701965ccb174e83f5513cae5c154, type: 3}
-      propertyPath: Response.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_IntArgument
-      value: 15
-      objectReference: {fileID: 0}
-    - target: {fileID: 3304729669259987663, guid: 0fb6701965ccb174e83f5513cae5c154, type: 3}
-      propertyPath: Response.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
-      value: UnityEngine.Object, UnityEngine
-      objectReference: {fileID: 0}
     - target: {fileID: 7769282298432680090, guid: 0fb6701965ccb174e83f5513cae5c154, type: 3}
       propertyPath: m_Name
       value: Player
@@ -353,17 +321,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 0fb6701965ccb174e83f5513cae5c154, type: 3}
---- !u!114 &1290053106 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 5309402852241483339, guid: 0fb6701965ccb174e83f5513cae5c154, type: 3}
-  m_PrefabInstance: {fileID: 972473110}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 41fefd6d86466394baef402891d9dde8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CharacterMovement
 --- !u!1 &1310655845
 GameObject:
   m_ObjectHideFlags: 0
@@ -690,18 +647,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Monster
       objectReference: {fileID: 0}
-    - target: {fileID: 5729115678689751338, guid: 1a61df4d7d4b43941b88822ef49b23c7, type: 3}
-      propertyPath: m_Size.x
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 5729115678689751338, guid: 1a61df4d7d4b43941b88822ef49b23c7, type: 3}
-      propertyPath: m_Size.z
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 5729115678689751338, guid: 1a61df4d7d4b43941b88822ef49b23c7, type: 3}
-      propertyPath: m_Center.z
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 6912350619296769674, guid: 1a61df4d7d4b43941b88822ef49b23c7, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -742,8 +687,7 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents:
-    - {fileID: 5729115678689751338, guid: 1a61df4d7d4b43941b88822ef49b23c7, type: 3}
+    m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []

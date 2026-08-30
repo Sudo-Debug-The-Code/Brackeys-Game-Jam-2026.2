@@ -5,7 +5,7 @@ using UnityEngine.Rendering.Universal;
 public class BlindEffect : MonoBehaviour
 {
     [SerializeField] private Volume _volume;
-    [SerializeField] private float _darkenAmount = -5f;
+    //[SerializeField] private float _darkenAmount = -5f;
     [SerializeField] private float _fogDensity = 0.05f;
     [SerializeField] private Color _fogColor = Color.black;
 
@@ -18,7 +18,7 @@ public class BlindEffect : MonoBehaviour
 
     public void OnImpairmentBlindness()
     {
-        _colorAdjustments.postExposure.value = _darkenAmount;
+        //_colorAdjustments.postExposure.value = _darkenAmount;
 
         RenderSettings.fog = true;
         RenderSettings.fogMode = FogMode.ExponentialSquared;

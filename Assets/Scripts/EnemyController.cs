@@ -169,24 +169,24 @@ public class EnemyController : MonoBehaviour
         Gizmos.DrawWireSphere(transform.position, _enemyAttributes.AttackRange);
     }
 
-    //private void OnGUI()
-    //{
-    //    if (_head == null) return;
+    private void OnGUI()
+    {
+        if (_head == null) return;
 
-    //    Vector3 screenPos = Camera.main.WorldToScreenPoint(_head.position + Vector3.up * 0.5f);
-    //    if (screenPos.z < 0) return;
+        Vector3 screenPos = Camera.main.WorldToScreenPoint(_head.position + Vector3.up * 0.5f);
+        if (screenPos.z < 0) return;
 
-    //    float barWidth = 200f;
-    //    float barHeight = 10f;
-    //    float x = screenPos.x - barWidth / 2f;
-    //    float y = Screen.height - screenPos.y;
+        float barWidth = 200f;
+        float barHeight = 10f;
+        float x = screenPos.x - barWidth / 2f;
+        float y = Screen.height - screenPos.y;
 
-    //    GUI.color = Color.black;
-    //    GUI.DrawTexture(new Rect(x, y, barWidth, barHeight), Texture2D.whiteTexture);
+        GUI.color = Color.black;
+        GUI.DrawTexture(new Rect(x, y, barWidth, barHeight), Texture2D.whiteTexture);
 
-    //    GUI.color = Color.red;
-    //    GUI.DrawTexture(new Rect(x, y, barWidth * DetectionValue, barHeight), Texture2D.whiteTexture);
+        GUI.color = Color.red;
+        GUI.DrawTexture(new Rect(x, y, barWidth * DetectionValue, barHeight), Texture2D.whiteTexture);
 
-    //    GUI.color = Color.white;
-    //}
+        GUI.color = Color.white;
+    }
 }
