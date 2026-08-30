@@ -35,5 +35,11 @@ public class AudioManager : MonoBehaviour
     {
         sfxSource.PlayOneShot(clip);
     }
+
+    public void SetVolume(float volume)
+    {
+        musicSource.volume = volume;
+        sfxSource.volume = volume;
+    }
 }
 
