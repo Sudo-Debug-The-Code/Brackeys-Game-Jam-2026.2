@@ -1,4 +1,4 @@
 public class GameState
 {
-    public bool HasPhone = true;
+    public bool HasPhone = false;
 }
