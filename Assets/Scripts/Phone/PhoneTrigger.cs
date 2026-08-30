@@ -9,11 +9,11 @@ public class PhoneTrigger : MonoBehaviour
     private void OnTriggerEnter(Collider collider)
     {
         Debug.Log($"Player Entered {collider.tag}");
-        if (!collider.CompareTag("Player"))
+        if (!collider.CompareTag("Player") || !GameStateManager.Instance.State.HasPhone)
         {
             return;
         }
-        OnPhoneTriggerEnter.Invoke(_message);
+        OnPhoneTriggerEnter?.Invoke(_message);
         
         gameObject.SetActive(false);
     }
