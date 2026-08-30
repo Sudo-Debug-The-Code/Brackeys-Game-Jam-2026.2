@@ -13,7 +13,7 @@ public class PhoneTrigger : MonoBehaviour
         {
             return;
         }
-        OnPhoneTriggerEnter.Invoke(_message);
+        OnPhoneTriggerEnter?.Invoke(_message);
         
         gameObject.SetActive(false);
     }
