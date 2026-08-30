@@ -28,7 +28,10 @@ public class ExitTrigger : MonoBehaviour
             return;
 
         if (onPlayerWon != null)
+        {
             onPlayerWon.Raise();
+            MenuManager.Instance?.WinGame();
+        }
 
         Debug.Log("Player reached the correct exit!");
     }

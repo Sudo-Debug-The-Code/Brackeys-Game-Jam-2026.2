@@ -1,3 +1,5 @@
+using System;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.Serialization;
@@ -23,17 +25,22 @@ public class MenuManager : MonoBehaviour
         Instance = this;
         DontDestroyOnLoad(gameObject);
     }
-    
+
+    private void Start()
+    {
+        Instantiate(_loseUIPrefab, transform);
+    }
+
     public void PlayGame()
     {
         Time.timeScale = 1f;
         SceneManager.LoadScene("Main");
     }
-    
+
     private void PauseGame()
     {
         Time.timeScale = 0f;
-        _pauseUI = Instantiate(_pauseUIPrefab);
+        _pauseUI = Instantiate(_pauseUIPrefab, transform);
     }
 
     public void ResumeGame()
@@ -41,17 +48,24 @@ public class MenuManager : MonoBehaviour
         Time.timeScale = 1f;
         Destroy(_pauseUI);
     }
-    
+
     public void LoseGame()
     {
         Time.timeScale = 0f;
-        Instantiate(_loseUIPrefab);
+        Instantiate(_loseUIPrefab, transform);
+        StartCoroutine(BackToMenuRoutine());
     }
-    
+
+    private IEnumerator BackToMenuRoutine()
+    {
+        yield return new WaitForSeconds(10f);
+        SceneManager.LoadScene("Menu");
+    }
+
     public void WinGame()
     {
         Time.timeScale = 0f;
-        Instantiate(_winUIPrefab);
+        Instantiate(_winUIPrefab, transform);
     }
     
     public void RetryGame()
