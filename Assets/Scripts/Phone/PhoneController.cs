@@ -5,8 +5,10 @@ using UnityEngine;
 public class PhoneController : MonoBehaviour, IInteractable
 {
     private string _message;
+    private string _messenger;
 
     [SerializeField] private TextMeshProUGUI _phoneMessageArea;
+    [SerializeField] private TextMeshProUGUI _phoneMessengerArea;
 
     private void Start()
     {
@@ -33,12 +35,15 @@ public class PhoneController : MonoBehaviour, IInteractable
         
     }
 
-    private void SetMessage(string message)
+    private void SetMessage(string message, string messenger)
     {
         Debug.Log($"Should get triggered with message: {message}");
         _message = message;
-        _phoneMessageArea.text = _message;
+        _messenger = messenger;
         
+        _phoneMessageArea.text = _message;
+        _phoneMessengerArea.text = _messenger;
+
         //AudioManager.Instance.PlaySFX(AudioManager.Instance.Phone_Message);
     }
 
