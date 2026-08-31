@@ -469,7 +469,6 @@ GameObject:
   - component: {fileID: 4963413892487431332}
   - component: {fileID: 6805457639029509443}
   - component: {fileID: 20214872443388610}
-  - component: {fileID: 1860620774935731854}
   m_Layer: 6
   m_Name: PlayerController
   m_TagString: Untagged
@@ -550,29 +549,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6580f5ab93064357a7e7497b9e60b3cb, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInteraction
   _interactionDistance: 3
-  _interactionMask:
-    serializedVersion: 2
-    m_Bits: 128
-  PhoneHand: {fileID: 2477408071095721103}
-  CameraTransform: {fileID: 8725955697847199231}
-  _pitchMin: -80
-  _pitchMax: 80
---- !u!114 &1860620774935731854
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4628409472145853145}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6580f5ab93064357a7e7497b9e60b3cb, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerInteraction
-  _interactionDistance: 5
   _interactionMask:
     serializedVersion: 2
     m_Bits: 128
