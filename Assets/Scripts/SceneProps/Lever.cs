@@ -30,8 +30,8 @@ public class Lever : MonoBehaviour, IInteractable
 
     private void RiseGate()
     {
-        float from = isLeverDown ? initialY + 2f : initialY;
-        float to = isLeverDown ? initialY : initialY + 2f;
+        float from = isLeverDown ? initialY + 3f : initialY;
+        float to = isLeverDown ? initialY : initialY + 3f;
         StartCoroutine(RiseRoutine(Gate, from, to, 1f));
     }
 
