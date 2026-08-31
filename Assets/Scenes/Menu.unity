@@ -2186,7 +2186,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1af4499b8ae84e9fbb49b1ed17fce774, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AudioManager
-  Phone_Message: {fileID: 0}
+  Phone_Message: {fileID: 8300000, guid: b0140bf0f0ad87b448c6172f4a61543a, type: 3}
   musicSource: {fileID: 1224677942}
   sfxSource: {fileID: 880270039}
 --- !u!1 &2007669690

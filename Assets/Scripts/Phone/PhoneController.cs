@@ -44,7 +44,7 @@ public class PhoneController : MonoBehaviour, IInteractable
         _phoneMessageArea.text = _message;
         _phoneMessengerArea.text = _messenger;
 
-        //AudioManager.Instance.PlaySFX(AudioManager.Instance.Phone_Message);
+        AudioManager.Instance.PlaySFX(AudioManager.Instance.Phone_Message);
     }
 
 
