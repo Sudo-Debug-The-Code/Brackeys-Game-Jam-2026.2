@@ -3274,6 +3274,10 @@ PrefabInstance:
       propertyPath: m_BoundingSphereOverride.z
       value: -3704034.2
       objectReference: {fileID: 0}
+    - target: {fileID: 7039220016882483111, guid: 30a76836a83799946b2a820ac62cf8e4, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -2.7
+      objectReference: {fileID: 0}
     - target: {fileID: 7043315796666582797, guid: 30a76836a83799946b2a820ac62cf8e4, type: 3}
       propertyPath: m_BoundingSphereOverride.w
       value: 2.350989e-38
@@ -4145,6 +4149,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects:
     - {fileID: 1354315231893017590, guid: 30a76836a83799946b2a820ac62cf8e4, type: 3}
+    - {fileID: 4972796031440591010, guid: 30a76836a83799946b2a820ac62cf8e4, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 338026409081713664, guid: 30a76836a83799946b2a820ac62cf8e4, type: 3}
@@ -7306,6 +7311,10 @@ PrefabInstance:
       propertyPath: m_BoundingSphereOverride.z
       value: 1.1e-44
       objectReference: {fileID: 0}
+    - target: {fileID: 7039220016882483111, guid: 30a76836a83799946b2a820ac62cf8e4, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -2.7
+      objectReference: {fileID: 0}
     - target: {fileID: 7043315796666582797, guid: 30a76836a83799946b2a820ac62cf8e4, type: 3}
       propertyPath: m_BoundingSphereOverride.w
       value: 1
@@ -8117,6 +8126,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects:
     - {fileID: 1354315231893017590, guid: 30a76836a83799946b2a820ac62cf8e4, type: 3}
+    - {fileID: 4972796031440591010, guid: 30a76836a83799946b2a820ac62cf8e4, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 338026409081713664, guid: 30a76836a83799946b2a820ac62cf8e4, type: 3}
@@ -9180,6 +9190,10 @@ PrefabInstance:
       propertyPath: m_IsTrigger
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 5397791094382929675, guid: 30a76836a83799946b2a820ac62cf8e4, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -7.48847
+      objectReference: {fileID: 0}
     - target: {fileID: 5481091087068195814, guid: 30a76836a83799946b2a820ac62cf8e4, type: 3}
       propertyPath: mazeManager
       value: 
@@ -9264,6 +9278,10 @@ PrefabInstance:
       propertyPath: mazeManager
       value: 
       objectReference: {fileID: 1993661073}
+    - target: {fileID: 7039220016882483111, guid: 30a76836a83799946b2a820ac62cf8e4, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -2.7
+      objectReference: {fileID: 0}
     - target: {fileID: 7050969181680707336, guid: 30a76836a83799946b2a820ac62cf8e4, type: 3}
       propertyPath: mazeManager
       value: 
@@ -9381,7 +9399,8 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1993661073}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 4972796031440591010, guid: 30a76836a83799946b2a820ac62cf8e4, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 1354315231893017590, guid: 30a76836a83799946b2a820ac62cf8e4, type: 3}
