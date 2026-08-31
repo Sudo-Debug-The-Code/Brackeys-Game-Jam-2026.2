@@ -46,8 +46,8 @@ MonoBehaviour:
   DetectionTime: 2
   SearchSpeedMultiplier: 0.7
   SearchThreshold: 0.4
-  SearchTime: 5
+  SearchTime: 2
   ChaseSpeedMultiplier: 1.2
-  ChaseTime: 10
+  ChaseTime: 2
   AttackRange: 2.5
   AttackCoolDown: 5

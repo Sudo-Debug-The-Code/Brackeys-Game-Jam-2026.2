@@ -1,5 +1,4 @@
 using System.Collections;
-using System.Threading;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -16,18 +15,15 @@ public class EnemyController : MonoBehaviour
     [SerializeField] private EnemyAttributes _enemyAttributes;
     [SerializeField] private State _state = State.Idle;
     [SerializeField] private Transform _head;
-    //[SerializeField] private Transform _hand;
-
     [SerializeField] private UnityEvent _onDamageEvent;
 
     private GameObject _target;
     private CharacterMovement _characterMovement;
     private Coroutine _currentState;
-    private Light _headLight;
     private float _detectionTimer;
     private Vector3 _lastSeenPos;
+    private Vector3 _homePos;
     private bool _isVisible;
-    private Coroutine _attackCoroutine;
 
     private float DetectionValue => Mathf.Clamp01(_detectionTimer / _enemyAttributes.DetectionTime);
 
@@ -35,27 +31,35 @@ public class EnemyController : MonoBehaviour
     {
         _target = GameObject.FindWithTag(_enemyAttributes.TargetTag);
         _characterMovement = GetComponentInChildren<CharacterMovement>();
-        _headLight = GetComponentInChildren<Light>();
+        _homePos = transform.position;
     }
 
-
-    void Start()
+    private void Start()
     {
         NextState(IdleState());
     }
 
     private void NextState(IEnumerator nextState)
     {
-        if(_currentState != null) StopCoroutine(_currentState);
+        if (_currentState != null) StopCoroutine(_currentState);
         _currentState = StartCoroutine(nextState);
     }
 
     private IEnumerator IdleState()
     {
         _state = State.Idle;
-        //_headLight.color = Color.green;
+        _detectionTimer = 0f;
+        _characterMovement.Stop();
 
-        yield return null;
+        while (true)
+        {
+            if (!_characterMovement.PositionReached(_homePos))
+                _characterMovement.MoveTo(_homePos);
+            else
+                _characterMovement.Stop();
+
+            yield return null;
+        }
     }
 
     private IEnumerator SearchState()
@@ -63,17 +67,23 @@ public class EnemyController : MonoBehaviour
         _state = State.Search;
         _characterMovement.MoveSpeedMultiplier = _enemyAttributes.SearchSpeedMultiplier;
         float timer = 0f;
-        //_headLight.color = Color.yellow;
-
 
         while (true)
         {
             _characterMovement.MoveTo(_lastSeenPos);
-
             timer += Time.deltaTime;
 
-            if (DetectionValue <= 0f && timer > _enemyAttributes.SearchTime) NextState(IdleState());
-            else if (DetectionValue >= 1f) NextState(ChaseState());
+            if (DetectionValue >= 1f && _isVisible)
+            {
+                NextState(ChaseState());
+                yield break;
+            }
+
+            if (timer > _enemyAttributes.SearchTime || _characterMovement.PositionReached(_lastSeenPos))
+            {
+                NextState(IdleState());
+                yield break;
+            }
 
             yield return null;
         }
@@ -83,20 +93,22 @@ public class EnemyController : MonoBehaviour
     {
         _state = State.Chase;
         _characterMovement.MoveSpeedMultiplier = _enemyAttributes.ChaseSpeedMultiplier;
-        //_headLight.color = Color.red;
-
         float timer = 0f;
-
 
         while (true)
         {
             _characterMovement.MoveTo(_target.transform.position);
-
             timer += Time.deltaTime;
 
-            if (DetectionValue <= 0f && !_isVisible && timer > _enemyAttributes.ChaseTime) NextState(SearchState());
+            float distance = Vector3.Distance(_target.transform.position, transform.position);
 
-            
+            // Lost sight or left view range long enough -> search, then go home
+            if ((!_isVisible || distance > _enemyAttributes.ViewDistance) &&
+                timer > _enemyAttributes.ChaseTime)
+            {
+                NextState(SearchState());
+                yield break;
+            }
 
             yield return null;
         }
@@ -105,40 +117,46 @@ public class EnemyController : MonoBehaviour
     private IEnumerator AttackState()
     {
         _state = State.Attack;
+
+        _characterMovement.Stop();
+        GetComponent<EnemyAnimationLegacy>()?.PlayAttack();
         _onDamageEvent?.Invoke();
 
         yield return new WaitForSeconds(_enemyAttributes.AttackCoolDown);
 
-        NextState(ChaseState());
+        float distance = Vector3.Distance(_target.transform.position, transform.position);
+        if (_isVisible && distance <= _enemyAttributes.ViewDistance)
+            NextState(ChaseState());
+        else
+            NextState(SearchState());
     }
-    
-    
-    void Update()
+
+    private void Update()
     {
+        if (_target == null) return;
+
         Vector3 targetPos = _target.transform.position;
-        Vector3 myPos = transform.position;
-        float distance = Vector3.Distance(targetPos, myPos);
+        float distance = Vector3.Distance(targetPos, transform.position);
 
-        bool isVisible = TestVisibility(targetPos);
-        _isVisible = isVisible;
+        _isVisible = TestVisibility(targetPos);
+        if (_isVisible) _lastSeenPos = targetPos;
 
-        if (isVisible) _lastSeenPos = targetPos;
-        if (isVisible) _detectionTimer += Time.deltaTime * _enemyAttributes.DetectionDistanceMultiplier.Evaluate(distance);
-        else _detectionTimer -= Time.deltaTime;
+        if (_isVisible)
+            _detectionTimer += Time.deltaTime * _enemyAttributes.DetectionDistanceMultiplier.Evaluate(distance);
+        else
+            _detectionTimer -= Time.deltaTime * 2f;
+
         _detectionTimer = Mathf.Clamp(_detectionTimer, 0f, _enemyAttributes.DetectionTime);
 
-        if (_state == State.Idle && DetectionValue >= _enemyAttributes.SearchThreshold) NextState(SearchState());
+        if (_state == State.Idle && DetectionValue >= _enemyAttributes.SearchThreshold)
+            NextState(SearchState());
 
-        if(_state == State.Chase && distance < _enemyAttributes.AttackRange)
-        {
+        if (_state == State.Chase && distance < _enemyAttributes.AttackRange)
             NextState(AttackState());
-        }
-
     }
 
     private bool TestVisibility(Vector3 point)
     {
-
         float distance = Vector3.Distance(point, _head.position);
         if (distance > _enemyAttributes.ViewDistance) return false;
 
@@ -152,10 +170,10 @@ public class EnemyController : MonoBehaviour
         return true;
     }
 
-
     private void OnDrawGizmosSelected()
     {
         if (_head == null) return;
+
         Gizmos.color = Color.yellow;
         Gizmos.DrawWireSphere(_head.position, _enemyAttributes.ViewDistance);
 
@@ -167,25 +185,4 @@ public class EnemyController : MonoBehaviour
 
         Gizmos.DrawWireSphere(transform.position, _enemyAttributes.AttackRange);
     }
-
-    //private void OnGUI()
-    //{
-    //    if (_head == null) return;
-
-    //    Vector3 screenPos = Camera.main.WorldToScreenPoint(_head.position + Vector3.up * 0.5f);
-    //    if (screenPos.z < 0) return;
-
-    //    float barWidth = 200f;
-    //    float barHeight = 10f;
-    //    float x = screenPos.x - barWidth / 2f;
-    //    float y = Screen.height - screenPos.y;
-
-    //    GUI.color = Color.black;
-    //    GUI.DrawTexture(new Rect(x, y, barWidth, barHeight), Texture2D.whiteTexture);
-
-    //    GUI.color = Color.red;
-    //    GUI.DrawTexture(new Rect(x, y, barWidth * DetectionValue, barHeight), Texture2D.whiteTexture);
-
-    //    GUI.color = Color.white;
-    //}
 }
