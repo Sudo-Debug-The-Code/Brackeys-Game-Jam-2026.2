@@ -13,6 +13,7 @@ public class CharacterMovement : MonoBehaviour
     private GameObject _player;
 
     public MovementAttributes MovementAttributes => _movementAttributes;
+    public FootstepController footstepController;
     public bool IsGrounded { get; private set; } = true;
     public bool IsFudgeGrounded => Time.timeSinceLevelLoad < _lastGroundedTime + MovementAttributes.GroundedFudgeTime;
     public Vector3 GroundNormal { get; private set; } = Vector3.up;
@@ -240,6 +241,7 @@ public class CharacterMovement : MonoBehaviour
 
     public void OnImpairmentSlow()
     {
+        footstepController.stepInterval = 1.2f;
         MoveSpeedMultiplier = 0.5f;
         Debug.Log("Impairment One");
     }

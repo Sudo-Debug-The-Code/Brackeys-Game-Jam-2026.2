@@ -8529,6 +8529,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5309402852241483339, guid: 0fb6701965ccb174e83f5513cae5c154, type: 3}
+      propertyPath: footstepController
+      value: 
+      objectReference: {fileID: 2012582609}
     - target: {fileID: 6079616689157144950, guid: 0fb6701965ccb174e83f5513cae5c154, type: 3}
       propertyPath: Response.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: OnImpairmentSlow
