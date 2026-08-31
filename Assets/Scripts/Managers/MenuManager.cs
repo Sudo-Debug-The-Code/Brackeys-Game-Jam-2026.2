@@ -30,6 +30,7 @@ public class MenuManager : MonoBehaviour
     {
         Time.timeScale = 1f;
         SceneManager.LoadScene("Main");
+        Time.timeScale = 1f;
     }
 
     private void PauseGame()
