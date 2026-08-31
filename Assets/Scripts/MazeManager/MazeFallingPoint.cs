@@ -65,7 +65,6 @@ public class MazeFallingPoint : MonoBehaviour
 
             if (mazeCollapseEvent != null)
                 mazeCollapseEvent.Raise(collapsePointID);
-            mazeManager.PlayerFell();
         }
     }
     // Returns this falling point's CollapsePointID.
