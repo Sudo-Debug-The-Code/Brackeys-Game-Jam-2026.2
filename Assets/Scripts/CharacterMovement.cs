@@ -1,61 +1,58 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.AI;
-using UnityEngine.UIElements;
 
 [RequireComponent(typeof(Rigidbody))]
+[RequireComponent(typeof(NavMeshAgent))]
 public class CharacterMovement : MonoBehaviour
 {
     [SerializeField] private MovementAttributes _movementAttributes;
     [SerializeField] private Transform _orientation;
     [SerializeField] private Transform _raycastTransform;
-
-    private GameObject _player;
+    [SerializeField] private FootstepController footstepController;
+    [SerializeField] private float _impairmentDuration = 8f;
+    [SerializeField] private float _slowMultiplier = 0.5f;
+    [SerializeField] private float _slowFootstepInterval = 1.2f;
 
     public MovementAttributes MovementAttributes => _movementAttributes;
-    public FootstepController footstepController;
     public bool IsGrounded { get; private set; } = true;
     public bool IsFudgeGrounded => Time.timeSinceLevelLoad < _lastGroundedTime + MovementAttributes.GroundedFudgeTime;
     public Vector3 GroundNormal { get; private set; } = Vector3.up;
     public Vector3 MoveInput { get; private set; }
     public Vector3 LocalMoveInput { get; private set; }
-    public Vector3 LookDirection {  get; private set; }
-
+    public Vector3 LookDirection { get; private set; }
     public bool CanMove { get; set; } = true;
     public float MoveSpeedMultiplier { get; set; } = 1f;
     public float TurnSpeedMultiplier { get; set; } = 1f;
-    public float ForcedMovement { get; set; } = 0f;
+    public float ForcedMovement { get; set; }
     public bool HasMoveInput => MoveInput.magnitude > 0.2f;
     public Vector2 RawMoveInput;
 
     private Rigidbody _rigidbody;
     private NavMeshAgent _navMeshAgent;
     private float _lastGroundedTime = -Mathf.Infinity;
-
-    private float _defaultGravity;
-    private bool _didMoveInput = false;
-    private bool _invertControl = false;
-    private bool _isTouchingPlayer = false;
-
+    private bool _invertControl;
+    private bool _isTouchingPlayer;
+    private bool _speedBoostActive;
+    private bool _slowImpairmentActive;
+    private float _normalFootstepInterval;
     private Coroutine _speedBoostCoroutine;
+    private Coroutine _slowImpairmentCoroutine;
+    private Coroutine _confuseImpairmentCoroutine;
 
-    public Vector3 Velocity
-    {
-        get => _rigidbody.linearVelocity;
-        private set => _rigidbody.linearVelocity = value;
-    }
+    public Vector3 Velocity { get => _rigidbody.linearVelocity; private set => _rigidbody.linearVelocity = value; }
 
-    public void Awake()
+    private void Awake()
     {
         _rigidbody = GetComponent<Rigidbody>();
         _navMeshAgent = GetComponent<NavMeshAgent>();
+        if (footstepController == null) footstepController = GetComponentInChildren<FootstepController>();
+        if (footstepController != null) _normalFootstepInterval = footstepController.stepInterval;
         _rigidbody.constraints = RigidbodyConstraints.FreezeRotation;
         _rigidbody.interpolation = RigidbodyInterpolation.Interpolate;
         _rigidbody.useGravity = false;
-
         _navMeshAgent.updatePosition = false;
         _navMeshAgent.updateRotation = false;
-
         LookDirection = transform.forward;
     }
 
@@ -75,12 +72,8 @@ public class CharacterMovement : MonoBehaviour
 
     public bool MoveTo(Vector3 pos)
     {
-        if(PositionReached(pos)) return true;
-
-        if (Vector3.Distance(_navMeshAgent.destination, pos) > 0.1f)
-        {
-            _navMeshAgent.SetDestination(pos);
-        }
+        if (PositionReached(pos)) return true;
+        if (Vector3.Distance(_navMeshAgent.destination, pos) > 0.1f) _navMeshAgent.SetDestination(pos);
         return false;
     }
 
@@ -102,52 +95,42 @@ public class CharacterMovement : MonoBehaviour
         _isTouchingPlayer = false;
     }
 
-
-
-
     public void Stop()
     {
         _navMeshAgent.ResetPath();
         SetMoveInput(Vector3.zero);
     }
 
-
     public void SpeedBoost()
     {
-        if(_speedBoostCoroutine != null) StopCoroutine(_speedBoostCoroutine);
+        if (_speedBoostCoroutine != null) StopCoroutine(_speedBoostCoroutine);
         _speedBoostCoroutine = StartCoroutine(StartSpeedBoost());
     }
 
     private IEnumerator StartSpeedBoost()
     {
-        float defaultSpeed = MoveSpeedMultiplier;
+        _speedBoostActive = true;
+        UpdateSpeedMultiplier();
         float timer = 0f;
-
-        MoveSpeedMultiplier *= _movementAttributes.SpeedBoostMultiplier;
-
         while (timer < _movementAttributes.SpeedBoostDuration)
         {
             timer += Time.deltaTime;
             yield return null;
         }
-
-        MoveSpeedMultiplier = defaultSpeed;
+        _speedBoostActive = false;
+        UpdateSpeedMultiplier();
+        _speedBoostCoroutine = null;
     }
 
-    public void StartJump()
+    private void UpdateSpeedMultiplier()
     {
-        if(CanMove && IsGrounded)
-        {
-            Jump();
-        }
+        float multiplier = 1f;
+        if (_speedBoostActive) multiplier *= _movementAttributes.SpeedBoostMultiplier;
+        if (_slowImpairmentActive) multiplier *= _slowMultiplier;
+        MoveSpeedMultiplier = multiplier;
     }
 
-    private void Jump()
-    {
-        float jumpVelocity = Mathf.Sqrt(2f * -MovementAttributes.Gravity * MovementAttributes.JumpHeight);
-        Velocity = new Vector3(Velocity.x, jumpVelocity, Velocity.z);
-
-    }
+    public void StartJump() { }
 
     private void FixedUpdate()
     {
@@ -163,16 +146,10 @@ public class CharacterMovement : MonoBehaviour
                 SetLookDirection(normalizedDir);
             }
 
-
             if (PositionReached(_navMeshAgent.destination)) Stop();
         }
 
-        if (NavMesh.SamplePosition(transform.position, out NavMeshHit hit, 1f, NavMesh.AllAreas))
-        {
-            _navMeshAgent.nextPosition = hit.position;
-        }
-
-
+        if (NavMesh.SamplePosition(transform.position, out NavMeshHit hit, 1f, NavMesh.AllAreas)) _navMeshAgent.nextPosition = hit.position;
 
         if (_isTouchingPlayer)
         {
@@ -187,29 +164,23 @@ public class CharacterMovement : MonoBehaviour
         Vector3 forward = Vector3.Cross(right, GroundNormal);
         Vector3 targetVelocity = forward * (MovementAttributes.Speed * MoveSpeedMultiplier);
         Vector3 velocityDiff = targetVelocity.Flatten() - Velocity.Flatten();
-
         float control = IsGrounded ? 1f : MovementAttributes.AirControl;
-        if(!IsGrounded) control *= MoveInput.magnitude;
+        if (!IsGrounded) control *= MoveInput.magnitude;
         Vector3 acceleration = velocityDiff * (MovementAttributes.Acceleration * control);
         acceleration += GroundNormal * MovementAttributes.Gravity;
-        Debug.DrawRay(transform.position, GroundNormal);
-        Debug.DrawRay(transform.position, forward);
         _rigidbody.AddForce(acceleration, ForceMode.Acceleration);
 
-        if(IsGrounded || MovementAttributes.AirTurning)
+        if (IsGrounded || MovementAttributes.AirTurning)
         {
             Quaternion targetRotation = Quaternion.LookRotation(LookDirection);
             Quaternion rotation = Quaternion.Slerp(transform.rotation, targetRotation, Time.deltaTime * MovementAttributes.TurnSpeed * TurnSpeedMultiplier);
             _rigidbody.MoveRotation(rotation);
         }
-
     }
 
-
-    void Update()
+    private void Update()
     {
         IsGrounded = CheckGrounded();
-
         if (!CanMove)
         {
             SetMoveInput(Vector3.zero);
@@ -224,7 +195,8 @@ public class CharacterMovement : MonoBehaviour
         Vector3 diff = end - start;
         Vector3 dir = diff.normalized;
         float distance = diff.magnitude;
-        if(Physics.SphereCast(start, MovementAttributes.GroundCheckRadius, dir, out RaycastHit hit, distance, MovementAttributes.GroundMask))
+
+        if (Physics.SphereCast(start, MovementAttributes.GroundCheckRadius, dir, out RaycastHit hit, distance, MovementAttributes.GroundMask))
         {
             bool angleValid = Vector3.Angle(Vector3.up, hit.normal) < MovementAttributes.MaxSlopeAngle;
             if (angleValid)
@@ -241,35 +213,51 @@ public class CharacterMovement : MonoBehaviour
 
     public void OnImpairmentSlow()
     {
-        footstepController.stepInterval = 1.2f;
-        MoveSpeedMultiplier = 0.5f;
-        Debug.Log("Impairment One");
+        if (_slowImpairmentCoroutine != null) StopCoroutine(_slowImpairmentCoroutine);
+        _slowImpairmentCoroutine = StartCoroutine(SlowImpairmentRoutine());
+    }
+
+    private IEnumerator SlowImpairmentRoutine()
+    {
+        _slowImpairmentActive = true;
+        UpdateSpeedMultiplier();
+        if (footstepController != null) footstepController.stepInterval = _slowFootstepInterval;
+        yield return new WaitForSeconds(_impairmentDuration);
+        _slowImpairmentActive = false;
+        UpdateSpeedMultiplier();
+        if (footstepController != null) footstepController.stepInterval = _normalFootstepInterval;
+        _slowImpairmentCoroutine = null;
     }
 
     public void OnImpairmentConfuse()
     {
+        if (_confuseImpairmentCoroutine != null) StopCoroutine(_confuseImpairmentCoroutine);
+        _confuseImpairmentCoroutine = StartCoroutine(ConfuseImpairmentRoutine());
+    }
+
+    private IEnumerator ConfuseImpairmentRoutine()
+    {
         _invertControl = true;
-        Debug.Log("Impairment Two");
+        yield return new WaitForSeconds(_impairmentDuration);
+        _invertControl = false;
+        _confuseImpairmentCoroutine = null;
     }
 
     private void OnDrawGizmosSelected()
     {
-        float lineLength = 5f;
-        Gizmos.color = Color.red;
-        Vector3 start = _orientation.position + Vector3.up * 1f;
-        Vector3 end = start + transform.forward * lineLength;
-
-        Gizmos.DrawLine(start, end);
+        if (_orientation != null)
+        {
+            Gizmos.color = Color.red;
+            Vector3 start = _orientation.position + Vector3.up;
+            Gizmos.DrawLine(start, start + transform.forward * 5f);
+        }
 
         if (_raycastTransform == null || MovementAttributes == null) return;
-
         Vector3 sphereStart = _raycastTransform.TransformPoint(MovementAttributes.GroundCheckStart);
         Vector3 sphereEnd = _raycastTransform.TransformPoint(MovementAttributes.GroundCheckEnd);
-
         Gizmos.color = IsGrounded ? Color.green : Color.red;
         Gizmos.DrawWireSphere(sphereStart, MovementAttributes.GroundCheckRadius);
         Gizmos.DrawWireSphere(sphereEnd, MovementAttributes.GroundCheckRadius);
         Gizmos.DrawLine(sphereStart, sphereEnd);
-
     }
 }
