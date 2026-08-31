@@ -26,4 +26,8 @@ public class Menu : MonoBehaviour
     {
         MenuManager.Instance?.SetVolume(value);
     }
+    public void OnMainMenuClick()
+    {
+        MenuManager.Instance?.LoadMainMenu();
+    }
 }

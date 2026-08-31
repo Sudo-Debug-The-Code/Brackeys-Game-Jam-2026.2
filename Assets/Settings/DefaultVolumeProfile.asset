@@ -1105,7 +1105,7 @@ MonoBehaviour:
   active: 1
   Enabled:
     m_OverrideState: 1
-    m_Value: 0
+    m_Value: 1
   ShowInSceneView:
     m_OverrideState: 1
     m_Value: 1
@@ -1117,13 +1117,13 @@ MonoBehaviour:
     m_Value: 1
   PixelResolution:
     m_OverrideState: 1
-    m_Value: {x: 960, y: 540}
+    m_Value: {x: 1280, y: 720}
   EnableColorPrecision:
     m_OverrideState: 1
     m_Value: 1
   ColorPrecision:
     m_OverrideState: 1
-    m_Value: 256
+    m_Value: 35
   EnableDither:
     m_OverrideState: 1
     m_Value: 1
@@ -1153,7 +1153,7 @@ MonoBehaviour:
     m_Value: 0
   PaletteAsset:
     m_OverrideState: 1
-    m_Value: {fileID: 11500000, guid: b33851187d4324530b9f7abfe14d0137, type: 3}
+    m_Value: {fileID: 0}
   EnableFog:
     m_OverrideState: 1
     m_Value: 1
@@ -1278,7 +1278,7 @@ MonoBehaviour:
   active: 1
   Enabled:
     m_OverrideState: 1
-    m_Value: 0
+    m_Value: 1
   ShowInSceneView:
     m_OverrideState: 1
     m_Value: 0
@@ -1341,7 +1341,7 @@ MonoBehaviour:
     m_Value: 0
   VhsSmear:
     m_OverrideState: 1
-    m_Value: 1
+    m_Value: 0.01
   EnableTrackerLine:
     m_OverrideState: 1
     m_Value: 0
@@ -1398,7 +1398,7 @@ MonoBehaviour:
     m_Value: {r: 0.38679248, g: 0.2280616, b: 0.31404084, a: 1}
   Gamma:
     m_OverrideState: 1
-    m_Value: 0.638
+    m_Value: 0.64
   Brightness:
     m_OverrideState: 1
     m_Value: 0.75
