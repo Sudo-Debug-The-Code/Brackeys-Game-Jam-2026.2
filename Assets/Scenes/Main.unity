@@ -4359,6 +4359,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: -9.953
       objectReference: {fileID: 0}
+    - target: {fileID: 7307644574055805038, guid: 5e52531fc42968341b2ffdc45a090b0d, type: 3}
+      propertyPath: m_text
+      value: 
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -8982,7 +8986,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2884849957289308696, guid: 30a76836a83799946b2a820ac62cf8e4, type: 3}
       propertyPath: _message
-      value: to the right! i can get you out of here..
+      value: to the right! i can get you out!
       objectReference: {fileID: 0}
     - target: {fileID: 2936467678859495544, guid: 30a76836a83799946b2a820ac62cf8e4, type: 3}
       propertyPath: m_LocalPosition.x
