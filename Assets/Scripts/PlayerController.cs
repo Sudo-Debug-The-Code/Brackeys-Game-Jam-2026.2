@@ -23,7 +23,6 @@ public class PlayerController : MonoBehaviour
 
     void Start()
     {
-        Cursor.lockState = CursorLockMode.Locked;
         _mainCamera = Camera.main;
         if (_autoPossess && _target != null) Possess(_target);
     }
@@ -68,6 +67,7 @@ public class PlayerController : MonoBehaviour
     
     void Update()
     {
+
         if(_possessed)
         {
             _yaw += _lookInput.x * _lookSensitivity;
