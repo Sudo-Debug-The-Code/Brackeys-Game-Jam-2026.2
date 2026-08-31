@@ -24,20 +24,26 @@ public class PlayerController : MonoBehaviour
     void Start()
     {
         _mainCamera = Camera.main;
-        if (_autoPossess && _target != null) Possess(_target);
+
+        if (_autoPossess && _target != null)
+            Possess(_target);
     }
 
     public void Possess(GameObject target)
     {
-        if (_target.TryGetComponent(out CharacterMovement characterMovement))
+        _target = target;
+
+        if (target.TryGetComponent(out CharacterMovement characterMovement))
         {
             _characterMovement = characterMovement;
             _possessed = true;
-            Debug.Log($"{gameObject.name} possessed {_target.name}", _target);
+
+            Debug.Log($"{gameObject.name} possessed {target.name}", target);
         }
         else
         {
-            Debug.LogWarning($"{gameObject.name} failed to possess {_target.name}", _target);
+            Debug.LogWarning($"{gameObject.name} failed to possess {target.name}", target);
+
             _characterMovement = null;
             _possessed = false;
         }
@@ -51,39 +57,70 @@ public class PlayerController : MonoBehaviour
 
     public void OnLook(InputValue value)
     {
+        if (MenuManager.Instance != null && MenuManager.Instance.IsPaused)
+        {
+            _lookInput = Vector2.zero;
+            return;
+        }
+
         _lookInput = value.Get<Vector2>();
     }
 
     public void OnMove(InputValue value)
     {
+        if (MenuManager.Instance != null && MenuManager.Instance.IsPaused)
+        {
+            _moveInput = Vector2.zero;
+            return;
+        }
+
         _moveInput = value.Get<Vector2>();
-        //Debug.Log(_moveInput);
     }
 
     public void OnJump(InputValue value)
     {
+        if (MenuManager.Instance != null && MenuManager.Instance.IsPaused)
+            return;
+
         _characterMovement?.StartJump();
     }
-    
+
     void Update()
     {
-
-        if(_possessed)
+        if (MenuManager.Instance != null && MenuManager.Instance.IsPaused)
         {
-            _yaw += _lookInput.x * _lookSensitivity;
-            _pitch = Mathf.Clamp(_pitch - _lookInput.y * _lookSensitivity, _pitchMin, _pitchMax);
+            _lookInput = Vector2.zero;
+            _moveInput = Vector2.zero;
 
-            Quaternion yawRotation = Quaternion.Euler(0f, _yaw, 0f);
-            _cameraHolder.rotation = yawRotation * Quaternion.Euler(_pitch, 0f, 0f);
+            if (_characterMovement != null)
+                _characterMovement.SetMoveInput(Vector3.zero);
 
-            Vector3 forward = yawRotation * Vector3.forward;
-            Vector3 right = yawRotation * Vector3.right;
-            Vector3 moveInput = forward * _moveInput.y + right * _moveInput.x;
-            //Debug.Log(moveInput);
-            _characterMovement.SetMoveInput(moveInput);
-            _characterMovement.SetLookDirection(forward);
+            return;
         }
+
+        if (!_possessed)
+            return;
+
+        _yaw += _lookInput.x * _lookSensitivity;
+        _pitch = Mathf.Clamp(
+            _pitch - _lookInput.y * _lookSensitivity,
+            _pitchMin,
+            _pitchMax
+        );
+
+        Quaternion yawRotation = Quaternion.Euler(0f, _yaw, 0f);
+
+        _cameraHolder.rotation =
+            yawRotation * Quaternion.Euler(_pitch, 0f, 0f);
+
+        Vector3 forward = yawRotation * Vector3.forward;
+        Vector3 right = yawRotation * Vector3.right;
+
+        Vector3 moveInput =
+            forward * _moveInput.y +
+            right * _moveInput.x;
+
+        _characterMovement.SetMoveInput(moveInput);
+        _characterMovement.SetLookDirection(forward);
     }
-
-
 }

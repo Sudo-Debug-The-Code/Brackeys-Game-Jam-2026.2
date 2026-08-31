@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 public class CursorLock : MonoBehaviour
 {
@@ -9,22 +10,22 @@ public class CursorLock : MonoBehaviour
     {
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
+        locked = false;
     }
 
     void Update()
     {
+        if (SceneManager.GetActiveScene().name != "Main")
+            return;
+
+        if (MenuManager.Instance != null && MenuManager.Instance.IsPaused)
+            return;
+
         if (!locked && Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame)
         {
             Cursor.lockState = CursorLockMode.Locked;
             Cursor.visible = false;
             locked = true;
-        }
-
-        if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
-        {
-            Cursor.lockState = CursorLockMode.None;
-            Cursor.visible = true;
-            locked = false;
         }
     }
 }

@@ -8,7 +8,7 @@ public class FootstepController : MonoBehaviour
 
     [Header("Movement")]
     [SerializeField] private float minimumSpeed = 0.1f;
-    [SerializeField] private float stepInterval = 0.5f;
+    public float stepInterval = 0.8f;
 
     [Header("Ground Check")]
     [SerializeField] private float groundCheckDistance = 1.2f;
