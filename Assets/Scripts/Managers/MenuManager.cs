@@ -99,4 +99,8 @@ public class MenuManager : MonoBehaviour
             PauseGame();
         }
     }
+    public void LoadMainMenu()
+    {
+        SceneManager.LoadScene("Menu");
+    }
 }

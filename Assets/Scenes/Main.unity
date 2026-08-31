@@ -8792,11 +8792,7 @@ PrefabInstance:
       objectReference: {fileID: 1157376161}
     - target: {fileID: 3273175572055477552, guid: 0fb6701965ccb174e83f5513cae5c154, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 55.9
-      objectReference: {fileID: 0}
-    - target: {fileID: 3273175572055477552, guid: 0fb6701965ccb174e83f5513cae5c154, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 120.83499
+      value: -15.6
       objectReference: {fileID: 0}
     - target: {fileID: 3273175572055477552, guid: 0fb6701965ccb174e83f5513cae5c154, type: 3}
       propertyPath: m_LocalPosition.y
@@ -12085,7 +12081,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7920702663689409979, guid: 30a76836a83799946b2a820ac62cf8e4, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 121.798996
+      value: -14.5
       objectReference: {fileID: 0}
     - target: {fileID: 8032974828169280904, guid: 30a76836a83799946b2a820ac62cf8e4, type: 3}
       propertyPath: m_BoundingSphereOverride.w
