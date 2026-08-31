@@ -11,6 +11,8 @@ public class MenuManager : MonoBehaviour
     [SerializeField] private GameObject _winUIPrefab;
 
     private GameObject _pauseUI;
+    private GameObject _loseUI;
+    private GameObject _winUI;
 
     public bool IsPaused { get; private set; }
 
@@ -31,12 +33,14 @@ public class MenuManager : MonoBehaviour
         IsPaused = false;
         Time.timeScale = 1f;
 
+        DestroyRuntimeUI();
+
         SceneManager.LoadScene("Main");
     }
 
     private void PauseGame()
     {
-        if (_pauseUI != null)
+        if (IsPaused || _pauseUI != null)
             return;
 
         IsPaused = true;
@@ -44,13 +48,21 @@ public class MenuManager : MonoBehaviour
 
         _pauseUI = Instantiate(_pauseUIPrefab, transform);
 
-        Cursor.lockState = CursorLockMode.None;
-        Cursor.visible = true;
+        if (CursorLock.Instance != null)
+        {
+            CursorLock.Instance.UnlockCursor();
+        }
+        else
+        {
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+        }
     }
 
     public void ResumeGame()
     {
-        if (!IsPaused) return;
+        if (!IsPaused)
+            return;
 
         IsPaused = false;
         Time.timeScale = 1f;
@@ -61,19 +73,39 @@ public class MenuManager : MonoBehaviour
             _pauseUI = null;
         }
 
-        Cursor.lockState = CursorLockMode.Locked;
-        Cursor.visible = false;
+        if (CursorLock.Instance != null)
+            CursorLock.Instance.OnGameResumed();
+    }
+
+    public void OnPause()
+    {
+        if (SceneManager.GetActiveScene().name != "Main")
+            return;
+
+        if (IsPaused)
+            ResumeGame();
+        else
+            PauseGame();
     }
 
     public void LoseGame()
     {
+        if (_loseUI != null)
+            return;
+
         IsPaused = true;
         Time.timeScale = 0f;
 
-        Instantiate(_loseUIPrefab, transform);
+        if (_pauseUI != null)
+        {
+            Destroy(_pauseUI);
+            _pauseUI = null;
+        }
 
-        Cursor.lockState = CursorLockMode.None;
-        Cursor.visible = true;
+        _loseUI = Instantiate(_loseUIPrefab, transform);
+
+        if (CursorLock.Instance != null)
+            CursorLock.Instance.UnlockCursor();
 
         StartCoroutine(BackToMenuRoutine());
     }
@@ -82,21 +114,27 @@ public class MenuManager : MonoBehaviour
     {
         yield return new WaitForSecondsRealtime(10f);
 
-        IsPaused = false;
-        Time.timeScale = 1f;
-
-        SceneManager.LoadScene("Menu");
+        LoadMainMenu();
     }
 
     public void WinGame()
     {
+        if (_winUI != null)
+            return;
+
         IsPaused = true;
         Time.timeScale = 0f;
 
-        Instantiate(_winUIPrefab, transform);
+        if (_pauseUI != null)
+        {
+            Destroy(_pauseUI);
+            _pauseUI = null;
+        }
 
-        Cursor.lockState = CursorLockMode.None;
-        Cursor.visible = true;
+        _winUI = Instantiate(_winUIPrefab, transform);
+
+        if (CursorLock.Instance != null)
+            CursorLock.Instance.UnlockCursor();
     }
 
     public void RetryGame()
@@ -107,28 +145,12 @@ public class MenuManager : MonoBehaviour
         IsPaused = false;
         Time.timeScale = 1f;
 
+        DestroyRuntimeUI();
+
+        if (CursorLock.Instance != null)
+            CursorLock.Instance.UnlockCursor();
+
         SceneManager.LoadScene("Main");
-    }
-
-    public void QuitGame()
-    {
-        Application.Quit();
-    }
-
-    public void SetVolume(float value)
-    {
-        AudioManager.Instance.SetVolume(Mathf.Clamp01(value));
-    }
-
-    public void OnPause()
-    {
-        if (SceneManager.GetActiveScene().name == "Main")
-        {
-            if (IsPaused)
-                ResumeGame();
-            else
-                PauseGame();
-        }
     }
 
     public void LoadMainMenu()
@@ -136,6 +158,50 @@ public class MenuManager : MonoBehaviour
         IsPaused = false;
         Time.timeScale = 1f;
 
+        DestroyRuntimeUI();
+
+        if (CursorLock.Instance != null)
+            CursorLock.Instance.UnlockCursor();
+        else
+        {
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+        }
+
         SceneManager.LoadScene("Menu");
+    }
+
+    private void DestroyRuntimeUI()
+    {
+        if (_pauseUI != null)
+        {
+            Destroy(_pauseUI);
+            _pauseUI = null;
+        }
+
+        if (_loseUI != null)
+        {
+            Destroy(_loseUI);
+            _loseUI = null;
+        }
+
+        if (_winUI != null)
+        {
+            Destroy(_winUI);
+            _winUI = null;
+        }
+    }
+
+    public void QuitGame()
+    {
+#if !UNITY_WEBGL
+        Application.Quit();
+#endif
+    }
+
+    public void SetVolume(float value)
+    {
+        if (AudioManager.Instance != null)
+            AudioManager.Instance.SetVolume(Mathf.Clamp01(value));
     }
 }
