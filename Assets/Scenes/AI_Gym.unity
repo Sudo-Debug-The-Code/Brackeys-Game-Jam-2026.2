@@ -827,6 +827,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Monster
       objectReference: {fileID: 0}
+    - target: {fileID: 5605155467038019075, guid: 1a61df4d7d4b43941b88822ef49b23c7, type: 3}
+      propertyPath: m_Speed
+      value: 5
+      objectReference: {fileID: 0}
     - target: {fileID: 6912350619296769674, guid: 1a61df4d7d4b43941b88822ef49b23c7, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
