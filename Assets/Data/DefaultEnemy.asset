@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: DefaultEnemy
   m_EditorClassIdentifier: Assembly-CSharp::EnemyAttributes
   TargetTag: Player
-  ViewDistance: 10
-  ViewHalfAngle: 45
+  ViewDistance: 14
+  ViewHalfAngle: 60
   DetectionDistanceMultiplier:
     serializedVersion: 2
     m_Curve:
@@ -43,7 +43,7 @@ MonoBehaviour:
   OcclusionMask:
     serializedVersion: 2
     m_Bits: 1
-  DetectionTime: 2
+  DetectionTime: 1
   SearchSpeedMultiplier: 0.7
   SearchThreshold: 0.4
   SearchTime: 2

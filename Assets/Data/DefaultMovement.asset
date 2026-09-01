@@ -15,7 +15,7 @@ MonoBehaviour:
   Speed: 5
   Acceleration: 10
   TurnSpeed: 50
-  StoppingDistance: 2
+  StoppingDistance: 0.4
   SpeedBoostMultiplier: 1.5
   SpeedBoostDuration: 3
   Gravity: -20
