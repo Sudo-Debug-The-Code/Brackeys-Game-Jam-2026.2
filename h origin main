@@ -1,0 +1,159 @@
+[33m9e67cbc[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m)[m Merge pull request #30 from Sudo-Debug-The-Code/Javahir
+[33m5170ff6[m[33m ([m[1;31morigin/Javahir[m[33m, [m[1;32mJavahir[m[33m)[m Merge branch 'main' into Javahir
+[33mda0cb72[m Merge remote-tracking branch 'origin/Daniel' into Javahir
+[33ma48053a[m Merge pull request #27 from Sudo-Debug-The-Code/Daniel
+[33m80bdaec[m Merge pull request #29 from Sudo-Debug-The-Code/revert-28-Aman
+[33mb52c76e[m[33m ([m[1;31morigin/revert-28-Aman[m[33m)[m Revert "Added Sounds"
+[33m4a4bb33[m Merge pull request #28 from Sudo-Debug-The-Code/Aman
+[33m3c65f29[m[33m ([m[1;31morigin/Aman[m[33m, [m[1;32mAman[m[33m)[m Small fix
+[33m4a7c826[m Added Sounds
+[33m6025605[m[33m ([m[1;31morigin/Daniel[m[33m)[m Merge branch 'main' into Daniel
+[33mb87049a[m[33m ([m[1;31morigin/Miles[m[33m, [m[1;32mMiles[m[33m)[m fixes minor issues
+[33m8d13cba[m audio repair
+[33m3a57a5a[m changes2
+[33m946b53a[m changes
+[33m826436c[m Merge remote-tracking branch 'origin/Daniel' into Miles
+[33m9a5702a[m monster placements
+[33m8bd7332[m monster audio and tweaks
+[33mbf73b04[m Merge branch 'main' into Miles
+[33m454a7ad[m .
+[33md612e6a[m Merge branch 'main' into Daniel
+[33maad7a82[m saved monster as prefab
+[33m502116a[m Monster model and animations
+[33m65e32e2[m Merge pull request #26 from Sudo-Debug-The-Code/Javahir
+[33m9a52247[m Minor fixes
+[33m34613d0[m Merge pull request #25 from Sudo-Debug-The-Code/Javahir
+[33mb2a2b20[m minor fixes
+[33m431abd9[m Merge branch 'main' into Javahir
+[33m81fab4d[m minor visual improvements
+[33m57dd8e3[m Merge pull request #23 from Sudo-Debug-The-Code/Aman
+[33m97251f6[m Merge pull request #24 from Sudo-Debug-The-Code/Javahir
+[33mdf5875f[m floor fix
+[33m241582d[m Lever Height Change
+[33m19df808[m Add Sound and E press
+[33me0c3ea5[m Phone UI Changes
+[33m2e2b1b4[m Merge pull request #22 from Sudo-Debug-The-Code/tamilmani
+[33md001e44[m[33m ([m[1;31morigin/tamilmani[m[33m, [m[1;32mtamilmani[m[33m)[m Resolve merge conflicts with main
+[33mc7376f3[m Implemeted : Main menu button to the pause menu
+[33m034ca87[m Merge pull request #21 from Sudo-Debug-The-Code/Javahir
+[33m25ebfdb[m minor fixes
+[33m89af6e1[m Merge branch 'main' into Javahir
+[33md3dfc86[m cursor lock
+[33m4395de7[m Merge pull request #20 from Sudo-Debug-The-Code/Daniel
+[33mcd63f1d[m texts
+[33mdc3ae73[m Merge branch 'main' into Daniel
+[33m4faf34d[m Merge pull request #18 from Sudo-Debug-The-Code/tamilmani
+[33m6b84ba5[m Merge pull request #19 from Sudo-Debug-The-Code/Aman
+[33m435f65f[m Merge remote-tracking branch 'origin/main' into Aman
+[33m255d9b4[m Scene Changes
+[33m871fe66[m Merge remote-tracking branch 'origin/main' into tamilmani
+[33m3eed1ac[m Merge branch 'tamilmani' of https://github.com/Sudo-Debug-The-Code/Brackeys-Game-Jam-2026.2 into tamilmani
+[33m9ca01a4[m Implemented a new trigger to detect fall.
+[33maf5d3bd[m Merge pull request #16 from Sudo-Debug-The-Code/Aman
+[33ma40efa8[m Merge pull request #17 from Sudo-Debug-The-Code/Javahir
+[33m3004ab1[m Build
+[33m12fd8b6[m Merge branch 'main' into Daniel
+[33md4a577c[m Merge branch 'tamilmani' of https://github.com/Sudo-Debug-The-Code/Brackeys-Game-Jam-2026.2 into tamilmani
+[33m6cd59b9[m Revert "anything..."
+[33m9b23851[m Conflict Issues
+[33mff4e775[m Recomitting
+[33maf6e56b[m anything...
+[33m327ddaf[m Merge from Main
+[33mb6ee63c[m Menu Bug Fixed
+[33me71ec3a[m Merge pull request #15 from Sudo-Debug-The-Code/Aman
+[33m0c7015c[m Menu and Phone Changes
+[33m890ac18[m Merge branch 'main' into Miles
+[33m1b0c7b8[m update prefab
+[33m5213ec2[m Merge pull request #14 from Sudo-Debug-The-Code/Javahir
+[33m1a5d539[m Optimization
+[33mfab1a7f[m Merge pull request #13 from Sudo-Debug-The-Code/Javahir
+[33m9c357e2[m Update ProjectAuditorSettings.asset
+[33m64cb399[m Merge remote-tracking branch 'origin/main' into Javahir
+[33md81e930[m Performance on main
+[33m139f004[m Merge pull request #12 from Sudo-Debug-The-Code/tamilmani
+[33md226fa1[m initial Player interaction in the main maze..
+[33mbd2799d[m Merge branch 'main' into Daniel
+[33m867a9d4[m Merge branch 'main' into Daniel
+[33m5342d24[m Merge branch 'Javahir' into Daniel
+[33mcb46ce6[m fixes UI code
+[33md954225[m Merge branch 'main' into Miles
+[33m83418a3[m add a health bar, improve code for health
+[33m1b75ec7[m Merge pull request #10 from Sudo-Debug-The-Code/Aman
+[33m3b58efc[m Merge pull request #11 from Sudo-Debug-The-Code/Javahir
+[33m58f89a8[m Fog fixed
+[33mc970684[m Phone and Desk Mechanicsm
+[33mfd54306[m UI Changes
+[33m950d45d[m Remove test visual for enemy
+[33m775daab[m Merge pull request #9 from Sudo-Debug-The-Code/Javahir
+[33m95d0feb[m Merge branch 'main' into Javahir
+[33m5bab1c0[m Optimization
+[33m298f15c[m update prefab
+[33ma17a506[m Finish blindness effect
+[33mfdeb981[m Merge branch 'main' into Miles
+[33md8740cb[m script cleanup
+[33mc480dcf[m update Prefabs
+[33mcf1d41f[m Enemy AI Improvement
+[33m8519902[m Merge branch 'main' into Javahir
+[33mad39216[m Merge pull request #8 from Sudo-Debug-The-Code/tamilmani
+[33mc7599d8[m Merge branch 'main' into tamilmani
+[33mdec088e[m Bake lighting and mark static objects, with full maze layer setup.
+[33m13b2337[m Merge branch 'tamilmani' into Javahir
+[33m20e726b[m Merge branch 'main' into Javahir
+[33mabec87f[m Merge branch 'Javahir' of https://github.com/Sudo-Debug-The-Code/Brackeys-Game-Jam-2026.2 into Javahir
+[33ma5af133[m Merge branch 'main' into Javahir
+[33me5c5a5d[m Merge pull request #7 from Sudo-Debug-The-Code/Javahir
+[33m9b9dea4[m Merge branch 'main' into Javahir
+[33mf8d1eea[m Shader+Fixed camera effects and footsteps
+[33m6c898e4[m Merge branch 'main' into Miles
+[33md4001af[m Update AI_Gym.unity
+[33m1f1bfc9[m update prefab
+[33mae9894d[m EnemyAI Improvement
+[33m7f2cca7[m Merge remote-tracking branch 'origin/Aman' into Javahir
+[33m3a2e174[m Merge branch 'main' into Javahir
+[33m15818b3[m CameraBobbing and footsteps
+[33m18af7db[m Basic Phone and Lever Interactions
+[33m1f0c7b0[m Merge branch 'main' into Aman
+[33m9a9df7d[m Merge Miles branch
+[33m804cb0f[m Merge pull request #5 from Sudo-Debug-The-Code/Javahir
+[33m3422d66[m feat: Add maze layer, with lights still have some fixes.
+[33m41af85a[m Merge remote-tracking branch 'origin/Miles' into Javahir
+[33mba1534f[m Merge branch 'main' into Javahir
+[33mc2f6589[m Complete win and loss conditions
+[33mfbdf75d[m fix merge conflict
+[33m47b9c30[m Merge branch 'main' into Miles
+[33m336cac6[m Merge Miles AI and impairment system
+[33m2398fe8[m Update maze assets and layer system
+[33mbe1fb06[m Game States and Phone Action
+[33mc57895b[m Merge pull request #3 from Sudo-Debug-The-Code/tamilmani
+[33m9b3b921[m VHS Post Processing
+[33m561e04b[m Add maze test assets
+[33m9bb4541[m Fixes AI bugs
+[33me29036f[m Add glTFast package for GLB imports
+[33mdfe3f54[m feat: implement maze layer mechanics and layered impairmen calls
+[33m576cbbd[m feat: Add Interaction & Audio Support
+[33m7b7f24f[m feat: solved random exit bug
+[33m3e14460[m Merge branch 'main' into Miles
+[33m453f713[m change script file name
+[33m6968963[m Merge remote-tracking branch 'origin/Aman' into Javahir
+[33m33c5a6b[m Merge pull request #2 from Sudo-Debug-The-Code/tamilmani
+[33mf0579c7[m feat: static ground collapse
+[33mf2022c0[m feat: setup phone scripts and ui
+[33m2db4211[m Merge remote-tracking branch 'origin/Miles' into Aman
+[33mad49a48[m Fix character prefab
+[33m9bcee68[m Add Event system, create impairment one
+[33m67c9eb7[m Finalized first personcamera
+[33m623a9a9[m Add character movement
+[33m16170c0[m Fix character prefab
+[33m76983de[m Add Event system, create impairment one
+[33m3af9566[m Finalized first personcamera
+[33md141092[m feat: implement maze exit and route mechanics
+[33m5a23304[m feat: add randomized maze exit system
+[33m0441c79[m Add character movement
+[33mfcd999b[m add test.txt
+[33m8cf8814[m Delete URP.png
+[33md0d231e[m Merge pull request #1 from Sudo-Debug-The-Code/Javahir
+[33mb9c078e[m delete
+[33mf18a7ba[m Fix URP.png LFS tracking
+[33mfd5ee60[m .
+[33mf0cbc07[m Fix Git LFS tracking
+[33m3cbf88d[m Initial check-in
