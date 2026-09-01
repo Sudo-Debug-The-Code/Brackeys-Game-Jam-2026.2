@@ -52,6 +52,7 @@ public class CharacterMovement : MonoBehaviour
         _rigidbody.constraints = RigidbodyConstraints.FreezeRotation;
         _rigidbody.interpolation = RigidbodyInterpolation.Interpolate;
         _rigidbody.useGravity = false;
+        _movementAttributes.TurnSpeed = 0;
 
         if (_navMeshAgent != null)
         {
@@ -177,7 +178,7 @@ public class CharacterMovement : MonoBehaviour
 
         if (enemyPathing)
         {
-            if (_navMeshAgent.remainingDistance <= MovementAttributes.StoppingDistance)
+            if (_navMeshAgent.pathPending && _navMeshAgent.remainingDistance <= MovementAttributes.StoppingDistance)
             {
                 Stop();
             }
