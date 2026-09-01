@@ -33,6 +33,7 @@ public class Lever : MonoBehaviour, IInteractable
         float from = isLeverDown ? initialY + 3f : initialY;
         float to = isLeverDown ? initialY : initialY + 3f;
         StartCoroutine(RiseRoutine(Gate, from, to, 1f));
+        AudioManager.Instance.PlaySFX(isLeverDown ? AudioManager.Instance.GateDown : AudioManager.Instance.GateUp);
     }
 
     private IEnumerator RotateRoutine(Transform target, float fromAngle, float toAngle, float duration)
