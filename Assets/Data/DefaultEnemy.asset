@@ -50,4 +50,5 @@ MonoBehaviour:
   ChaseSpeedMultiplier: 1.2
   ChaseTime: 2
   AttackRange: 2.5
+  AttackTime: 1.25
   AttackCoolDown: 5

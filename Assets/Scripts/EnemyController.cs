@@ -1,4 +1,5 @@
 using System.Collections;
+//using System.Drawing;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -9,14 +10,14 @@ public class EnemyController : MonoBehaviour
         Idle,
         Search,
         Chase,
-        Attack
+        Attack,
+        Return
     }
 
     [SerializeField] private EnemyAttributes _enemyAttributes;
     [SerializeField] private State _state = State.Idle;
     [SerializeField] private Transform _head;
     [SerializeField] private UnityEvent _onDamageEvent;
-    [SerializeField] private float _returnHomeDelay = 7f;
 
     private GameObject _target;
     private CharacterMovement _characterMovement;
@@ -26,6 +27,7 @@ public class EnemyController : MonoBehaviour
     private Vector3 _lastSeenPos;
     private Vector3 _homePos;
     private bool _isVisible;
+    private float _distance;
 
     private float DetectionValue => Mathf.Clamp01(_detectionTimer / _enemyAttributes.DetectionTime);
 
@@ -54,29 +56,30 @@ public class EnemyController : MonoBehaviour
         _state = State.Idle;
         _characterMovement.Stop();
 
-        if (!_characterMovement.PositionReached(_homePos))
+        float timer = 0f;
+        while (timer < _enemyAttributes.ReturnHomeDelay)
         {
-            float timer = 0f;
-            while (timer < _returnHomeDelay)
-            {
-                timer += Time.deltaTime;
-                yield return null;
-            }
-
-            _characterMovement.FaceDirection(_homePos - transform.position);
-            _characterMovement.MoveSpeedMultiplier = _enemyAttributes.SearchSpeedMultiplier;
-
-            while (!_characterMovement.PositionReached(_homePos))
-            {
-                _characterMovement.MoveTo(_homePos);
-                yield return null;
-            }
-
-            _characterMovement.Stop();
+            timer += Time.deltaTime;
+            yield return null;
         }
 
-        while (true)
+        if (!_characterMovement.PositionReached(_homePos))
+            NextState(ReturnHomeState());
+    }
+
+    private IEnumerator ReturnHomeState()
+    {
+        _state = State.Return;
+        _characterMovement.FaceDirection(_homePos - transform.position);
+        _characterMovement.MoveSpeedMultiplier = _enemyAttributes.SearchSpeedMultiplier;
+
+        while (!_characterMovement.PositionReached(_homePos))
+        {
+            _characterMovement.MoveTo(_homePos);
             yield return null;
+        }
+
+        NextState(IdleState());
     }
 
     private IEnumerator SearchState()
@@ -149,6 +152,9 @@ public class EnemyController : MonoBehaviour
         _characterMovement.Stop();
         GetComponentInChildren<EnemyAnimationLegacy>()?.PlayAttack();
         _monsterAudio?.PlayAttack();
+
+        yield return new WaitForSeconds(_enemyAttributes.AttackTime);
+
         _onDamageEvent?.Invoke();
 
         yield return new WaitForSeconds(_enemyAttributes.AttackCoolDown);
@@ -189,6 +195,9 @@ public class EnemyController : MonoBehaviour
     private bool TestVisibility(Vector3 point)
     {
         float distance = Vector3.Distance(point, _head.position);
+
+        _distance = distance;
+        
         if (distance > _enemyAttributes.ViewDistance) return false;
 
         float angle = Vector3.Angle(_head.forward, (point - _head.position).normalized);

@@ -277,10 +277,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 763539100988753114, guid: 0fb6701965ccb174e83f5513cae5c154, type: 3}
-      propertyPath: _healthStats
-      value: 
-      objectReference: {fileID: 11400000, guid: 619aa767dee5a874ab339db8985d4bd0, type: 2}
     - target: {fileID: 3273175572055477552, guid: 0fb6701965ccb174e83f5513cae5c154, type: 3}
       propertyPath: m_LocalPosition.x
       value: 5.75
@@ -320,10 +316,6 @@ PrefabInstance:
     - target: {fileID: 3273175572055477552, guid: 0fb6701965ccb174e83f5513cae5c154, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3304729669259987663, guid: 0fb6701965ccb174e83f5513cae5c154, type: 3}
-      propertyPath: Response.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_IntArgument
-      value: 25
       objectReference: {fileID: 0}
     - target: {fileID: 7769282298432680090, guid: 0fb6701965ccb174e83f5513cae5c154, type: 3}
       propertyPath: m_Name

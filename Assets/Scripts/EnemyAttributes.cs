@@ -16,6 +16,7 @@ public class EnemyAttributes : ScriptableObject
 
     [Header("Idle")]
     public float DetectionTime = 1f;
+    public float ReturnHomeDelay = 7f;
 
     [Header("Searching")]
     public float SearchSpeedMultiplier = 0.7f;
@@ -28,5 +29,6 @@ public class EnemyAttributes : ScriptableObject
 
     [Header("Attacking")]
     public float AttackRange = 2f;
+    public float AttackTime = 1f;
     public float AttackCoolDown = 5f;
 }
