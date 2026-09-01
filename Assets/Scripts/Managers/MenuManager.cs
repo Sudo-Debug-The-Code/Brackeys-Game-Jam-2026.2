@@ -1,4 +1,3 @@
-using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -21,31 +20,12 @@ public class MenuManager : MonoBehaviour
     {
         if (Instance != null && Instance != this)
         {
-            Debug.Log($"[Music Manager] Destroyed a temporary duplicate in scene: {SceneManager.GetActiveScene().name}");
             Destroy(gameObject);
             return;
         }
 
         Instance = this;
         DontDestroyOnLoad(gameObject);
-    }
-    
-    void OnEnable()
-    {
-        // Only the real instance hooks up to the event system
-        if (Instance == this)
-        {
-            SceneManager.sceneLoaded += OnSceneLoaded;
-        }
-    }
-
-    void OnDisable()
-    {
-        // Only the real instance unhooks when the game completely shuts down
-        if (Instance == this)
-        {
-            SceneManager.sceneLoaded -= OnSceneLoaded;
-        }
     }
 
     public void PlayGame()
@@ -54,8 +34,6 @@ public class MenuManager : MonoBehaviour
         Time.timeScale = 1f;
 
         DestroyRuntimeUI();
-        
-        AudioManager.Instance.StopMusic();
 
         SceneManager.LoadScene("Main");
     }
@@ -108,21 +86,6 @@ public class MenuManager : MonoBehaviour
             ResumeGame();
         else
             PauseGame();
-    }
-    
-    void OnSceneLoaded(Scene scene, LoadSceneMode mode)
-    {
-        Debug.Log($"[Music Manager] Scene loaded: {scene.name}");
-        
-        if (scene.name == "Menu")
-        {
-            AudioManager.Instance.StopMusic();
-            AudioManager.Instance.PlayMusic(AudioManager.Instance.MenuMusic);
-        }
-        else
-        {
-            AudioManager.Instance.StopMusic();
-        }
     }
 
     public void LoseGame()
