@@ -5,10 +5,6 @@ public class AudioManager : MonoBehaviour
     public static AudioManager Instance { get; private set; }
 
     public AudioClip Phone_Message;
-    public AudioClip MenuMusic;
-    public AudioClip GateUp;
-    public AudioClip GateDown;
-    
 
     [Header("--- Audio Sources ---")]
     [SerializeField] private AudioSource musicSource;
@@ -32,16 +28,7 @@ public class AudioManager : MonoBehaviour
         if (musicSource.clip == clip) return;
         
         musicSource.clip = clip;
-        musicSource.loop = true;
         musicSource.Play();
-    }
-    
-    public void StopMusic()
-    {
-        if(musicSource.isPlaying)
-        {
-            musicSource.Stop();
-        }
     }
 
     public void PlaySFX(AudioClip clip)
