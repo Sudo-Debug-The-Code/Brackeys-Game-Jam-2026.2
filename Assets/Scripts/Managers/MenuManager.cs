@@ -28,8 +28,24 @@ public class MenuManager : MonoBehaviour
 
         Instance = this;
         DontDestroyOnLoad(gameObject);
+    }
+    
+    void OnEnable()
+    {
+        // Only the real instance hooks up to the event system
+        if (Instance == this)
+        {
+            SceneManager.sceneLoaded += OnSceneLoaded;
+        }
+    }
 
-        SceneManager.sceneLoaded += OnSceneLoaded;
+    void OnDisable()
+    {
+        // Only the real instance unhooks when the game completely shuts down
+        if (Instance == this)
+        {
+            SceneManager.sceneLoaded -= OnSceneLoaded;
+        }
     }
 
     public void PlayGame()
@@ -224,14 +240,5 @@ public class MenuManager : MonoBehaviour
     {
         if (AudioManager.Instance != null)
             AudioManager.Instance.SetVolume(Mathf.Clamp01(value));
-    }
-
-    private void OnDestroy()
-    {
-        if(Instance == this)
-        {
-            Debug.LogWarning("[Music Manager] CRITICAL: The REAL manager is being destroyed right now!");
-            SceneManager.sceneLoaded -= OnSceneLoaded;
-        }
     }
 }
