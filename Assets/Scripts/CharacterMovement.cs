@@ -13,6 +13,7 @@ public class CharacterMovement : MonoBehaviour
     [SerializeField] private float _impairmentDuration = 8f;
     [SerializeField] private float _slowMultiplier = 0.5f;
     [SerializeField] private float _slowFootstepInterval = 1.2f;
+    [SerializeField] private bool _flipFacing;
 
     public MovementAttributes MovementAttributes => _movementAttributes;
     public bool IsGrounded { get; private set; } = true;
@@ -51,8 +52,16 @@ public class CharacterMovement : MonoBehaviour
         _rigidbody.constraints = RigidbodyConstraints.FreezeRotation;
         _rigidbody.interpolation = RigidbodyInterpolation.Interpolate;
         _rigidbody.useGravity = false;
-        _navMeshAgent.updatePosition = false;
-        _navMeshAgent.updateRotation = false;
+
+        if (_navMeshAgent != null)
+        {
+            _navMeshAgent.updatePosition = false;
+            _navMeshAgent.updateRotation = false;
+
+            if (NavMesh.SamplePosition(transform.position, out NavMeshHit hit, 5f, NavMesh.AllAreas))
+                _navMeshAgent.Warp(hit.position);
+        }
+
         LookDirection = transform.forward;
     }
 
@@ -70,17 +79,45 @@ public class CharacterMovement : MonoBehaviour
         LookDirection = direction.Flatten().normalized;
     }
 
+    public void FaceDirection(Vector3 direction)
+    {
+        Vector3 flat = direction;
+        flat.y = 0f;
+        if (flat.sqrMagnitude < 0.01f) return;
+
+        LookDirection = flat.normalized;
+        Quaternion rot = GetFacingRotation(LookDirection);
+        transform.rotation = rot;
+        _rigidbody.MoveRotation(rot);
+    }
+
+    private Quaternion GetFacingRotation(Vector3 dir)
+    {
+        Vector3 face = _flipFacing ? -dir : dir;
+        if (face.sqrMagnitude < 0.01f) face = transform.forward;
+        return Quaternion.LookRotation(face, Vector3.up);
+    }
+
     public bool MoveTo(Vector3 pos)
     {
+        if (_navMeshAgent == null || !_navMeshAgent.enabled || !_navMeshAgent.isOnNavMesh)
+            return false;
+
         if (PositionReached(pos)) return true;
-        if (Vector3.Distance(_navMeshAgent.destination, pos) > 0.1f) _navMeshAgent.SetDestination(pos);
+
+        FaceDirection(pos - transform.position);
+
+        if (Vector3.Distance(_navMeshAgent.destination, pos) > 0.1f)
+            _navMeshAgent.SetDestination(pos);
+
         return false;
     }
 
     public bool PositionReached(Vector3 pos)
     {
         Vector3 myPos = transform.position.Flatten();
-        return Vector3.Distance(myPos, pos) < MovementAttributes.StoppingDistance;
+        Vector3 targetPos = pos.Flatten();
+        return Vector3.Distance(myPos, targetPos) < MovementAttributes.StoppingDistance;
     }
 
     private void OnCollisionStay(Collision collision)
@@ -97,7 +134,9 @@ public class CharacterMovement : MonoBehaviour
 
     public void Stop()
     {
-        _navMeshAgent.ResetPath();
+        if (_navMeshAgent != null && _navMeshAgent.isOnNavMesh)
+            _navMeshAgent.ResetPath();
+
         SetMoveInput(Vector3.zero);
     }
 
@@ -134,22 +173,33 @@ public class CharacterMovement : MonoBehaviour
 
     private void FixedUpdate()
     {
-        if (_navMeshAgent.hasPath)
+        bool enemyPathing = _navMeshAgent != null && _navMeshAgent.enabled && _navMeshAgent.isOnNavMesh && _navMeshAgent.hasPath;
+
+        if (enemyPathing)
         {
-            Vector3 desiredDir = _navMeshAgent.desiredVelocity;
-            desiredDir.y = 0f;
-
-            if (desiredDir.magnitude > 0.3f)
+            if (_navMeshAgent.remainingDistance <= MovementAttributes.StoppingDistance)
             {
-                Vector3 normalizedDir = desiredDir.normalized;
-                SetMoveInput(normalizedDir);
-                SetLookDirection(normalizedDir);
+                Stop();
             }
+            else
+            {
+                Vector3 desiredDir = _navMeshAgent.desiredVelocity;
+                desiredDir.y = 0f;
 
-            if (PositionReached(_navMeshAgent.destination)) Stop();
+                if (desiredDir.magnitude > 0.15f)
+                {
+                    Vector3 normalizedDir = desiredDir.normalized;
+                    SetMoveInput(normalizedDir);
+                    SetLookDirection(normalizedDir);
+                }
+            }
         }
 
-        if (NavMesh.SamplePosition(transform.position, out NavMeshHit hit, 1f, NavMesh.AllAreas)) _navMeshAgent.nextPosition = hit.position;
+        if (_navMeshAgent != null && _navMeshAgent.enabled &&
+            NavMesh.SamplePosition(transform.position, out NavMeshHit hit, 3f, NavMesh.AllAreas))
+        {
+            _navMeshAgent.nextPosition = hit.position;
+        }
 
         if (_isTouchingPlayer)
         {
@@ -172,9 +222,24 @@ public class CharacterMovement : MonoBehaviour
 
         if (IsGrounded || MovementAttributes.AirTurning)
         {
-            Quaternion targetRotation = Quaternion.LookRotation(LookDirection);
-            Quaternion rotation = Quaternion.Slerp(transform.rotation, targetRotation, Time.deltaTime * MovementAttributes.TurnSpeed * TurnSpeedMultiplier);
-            _rigidbody.MoveRotation(rotation);
+            if (enemyPathing)
+            {
+                Vector3 walkDir = Velocity;
+                walkDir.y = 0f;
+                if (walkDir.magnitude > 0.15f)
+                    LookDirection = walkDir.normalized;
+                else if (MoveInput.magnitude > 0.15f)
+                    LookDirection = MoveInput.normalized;
+
+                if (LookDirection.sqrMagnitude > 0.01f)
+                    _rigidbody.MoveRotation(GetFacingRotation(LookDirection));
+            }
+            else if (LookDirection.sqrMagnitude > 0.01f)
+            {
+                Quaternion targetRotation = Quaternion.LookRotation(LookDirection);
+                Quaternion rotation = Quaternion.Slerp(transform.rotation, targetRotation, Time.deltaTime * MovementAttributes.TurnSpeed * TurnSpeedMultiplier);
+                _rigidbody.MoveRotation(rotation);
+            }
         }
     }
 
