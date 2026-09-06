@@ -8,7 +8,6 @@ public class AudioManager : MonoBehaviour
     public AudioClip MenuMusic;
     public AudioClip GateUp;
     public AudioClip GateDown;
-    
 
     [Header("--- Audio Sources ---")]
     [SerializeField] private AudioSource musicSource;
@@ -26,26 +25,29 @@ public class AudioManager : MonoBehaviour
             Destroy(gameObject);
         }
     }
-    
+
     public void PlayMusic(AudioClip clip)
     {
-        if (musicSource.clip == clip) return;
-        
-        musicSource.clip = clip;
+        if (clip == null) return;
+
+        if (musicSource.clip != clip)
+            musicSource.clip = clip;
+
         musicSource.loop = true;
-        musicSource.Play();
+
+        if (!musicSource.isPlaying)
+            musicSource.Play();
     }
-    
+
     public void StopMusic()
     {
-        if(musicSource.isPlaying)
-        {
+        if (musicSource.isPlaying)
             musicSource.Stop();
-        }
     }
 
     public void PlaySFX(AudioClip clip)
     {
+        if (clip == null) return;
         sfxSource.PlayOneShot(clip);
     }
 
@@ -55,4 +57,3 @@ public class AudioManager : MonoBehaviour
         sfxSource.volume = volume;
     }
 }
-
