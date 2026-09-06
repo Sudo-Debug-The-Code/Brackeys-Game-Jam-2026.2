@@ -6,6 +6,7 @@ public class AudioManager : MonoBehaviour
 
     public AudioClip Phone_Message;
     public AudioClip MenuMusic;
+    public AudioClip ChaseMusic;
     public AudioClip GateUp;
     public AudioClip GateDown;
     
@@ -32,7 +33,14 @@ public class AudioManager : MonoBehaviour
         if (musicSource.clip == clip) return;
         
         musicSource.clip = clip;
-        musicSource.loop = true;
+        if (musicSource.clip == ChaseMusic)     // Chase music, don't loop.
+        {
+            musicSource.loop = false;
+        }
+        else
+        {
+            musicSource.loop = true;
+        }
         musicSource.Play();
     }
     

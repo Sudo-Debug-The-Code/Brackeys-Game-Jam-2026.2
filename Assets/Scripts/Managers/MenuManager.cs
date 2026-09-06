@@ -10,6 +10,7 @@ public class MenuManager : MonoBehaviour
     [SerializeField] private GameObject _pauseUIPrefab;
     [SerializeField] private GameObject _loseUIPrefab;
     [SerializeField] private GameObject _winUIPrefab;
+    private Coroutine _backToMenuCoroutine;
 
     private GameObject _pauseUI;
     private GameObject _loseUI;
@@ -144,13 +145,14 @@ public class MenuManager : MonoBehaviour
         if (CursorLock.Instance != null)
             CursorLock.Instance.UnlockCursor();
 
-        StartCoroutine(BackToMenuRoutine());
+        _backToMenuCoroutine = StartCoroutine(BackToMenuRoutine());
     }
 
     private IEnumerator BackToMenuRoutine()
     {
         yield return new WaitForSecondsRealtime(10f);
 
+        _backToMenuCoroutine = null;
         LoadMainMenu();
     }
 
@@ -176,6 +178,11 @@ public class MenuManager : MonoBehaviour
 
     public void RetryGame()
     {
+        if (_backToMenuCoroutine != null)
+        {
+            StopCoroutine(_backToMenuCoroutine);
+            _backToMenuCoroutine = null;
+        }
         PlayerPrefs.DeleteAll();
         PlayerPrefs.Save();
 

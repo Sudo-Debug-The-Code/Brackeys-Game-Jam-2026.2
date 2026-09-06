@@ -2188,6 +2188,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AudioManager
   Phone_Message: {fileID: 8300000, guid: b0140bf0f0ad87b448c6172f4a61543a, type: 3}
   MenuMusic: {fileID: 8300000, guid: 536237072c43ab9458f7d4b4cf9a01b4, type: 3}
+  ChaseMusic: {fileID: 8300000, guid: 36f2a6a4e9c425244b6a5c611a8dc5bd, type: 3}
   GateUp: {fileID: 8300000, guid: 11772de0d4e16fe43b27fd29681ddcc1, type: 3}
   GateDown: {fileID: 8300000, guid: 9ddb2d72e66eaab4e9d747fad4b1f0ce, type: 3}
   musicSource: {fileID: 1224677942}
