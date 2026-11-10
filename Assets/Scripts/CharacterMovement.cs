@@ -13,6 +13,7 @@ public class CharacterMovement : MonoBehaviour
     [SerializeField] private float _impairmentDuration = 8f;
     [SerializeField] private float _slowMultiplier = 0.5f;
     [SerializeField] private float _slowFootstepInterval = 1.2f;
+    [SerializeField] private float _boostFootstepInterval = 0.4f;
     [SerializeField] private bool _flipFacing;
 
     public MovementAttributes MovementAttributes => _movementAttributes;
@@ -151,6 +152,7 @@ public class CharacterMovement : MonoBehaviour
     {
         _speedBoostActive = true;
         UpdateSpeedMultiplier();
+        UpdateFootstepInterval();
         float timer = 0f;
         while (timer < _movementAttributes.SpeedBoostDuration)
         {
@@ -159,6 +161,7 @@ public class CharacterMovement : MonoBehaviour
         }
         _speedBoostActive = false;
         UpdateSpeedMultiplier();
+        UpdateFootstepInterval();
         _speedBoostCoroutine = null;
     }
 
@@ -168,6 +171,14 @@ public class CharacterMovement : MonoBehaviour
         if (_speedBoostActive) multiplier *= _movementAttributes.SpeedBoostMultiplier;
         if (_slowImpairmentActive) multiplier *= _slowMultiplier;
         MoveSpeedMultiplier = multiplier;
+    }
+
+    private void UpdateFootstepInterval()
+    {
+        if (footstepController == null) return;
+        if (_speedBoostActive) footstepController.stepInterval = _boostFootstepInterval;
+        else if (_slowImpairmentActive) footstepController.stepInterval = _slowFootstepInterval;
+        else footstepController.stepInterval = _normalFootstepInterval;
     }
 
     public void StartJump() { }
@@ -287,11 +298,11 @@ public class CharacterMovement : MonoBehaviour
     {
         _slowImpairmentActive = true;
         UpdateSpeedMultiplier();
-        if (footstepController != null) footstepController.stepInterval = _slowFootstepInterval;
+        UpdateFootstepInterval();
         yield return new WaitForSeconds(_impairmentDuration);
         _slowImpairmentActive = false;
         UpdateSpeedMultiplier();
-        if (footstepController != null) footstepController.stepInterval = _normalFootstepInterval;
+        UpdateFootstepInterval();
         _slowImpairmentCoroutine = null;
     }
 

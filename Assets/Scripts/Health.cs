@@ -2,36 +2,45 @@ using UnityEngine;
 
 public class Health : MonoBehaviour
 {
-
     [SerializeField] private HealthStats _healthStats;
+    [SerializeField] private CharacterMovement _characterMovement;
 
+    private bool _dead;
 
-    
-
-    public void Awake()
+    private void Awake()
     {
         _healthStats.CurrentHealth = _healthStats.MaxHealth;
+
+        if (_characterMovement == null) _characterMovement = GetComponent<CharacterMovement>();
+        if (_characterMovement == null) _characterMovement = GetComponentInChildren<CharacterMovement>();
+        if (_characterMovement == null) _characterMovement = GetComponentInParent<CharacterMovement>();
     }
 
     public void OnDamageTaken(int damage)
     {
+        if (_dead) return;
+
         _healthStats.CurrentHealth -= damage;
-        if (_healthStats.CurrentHealth < 0)
+
+        if (_healthStats.CurrentHealth <= 0)
         {
             _healthStats.CurrentHealth = 0;
-            //death
+            Die();
+            return;
         }
+
+        if (_characterMovement != null)
+            _characterMovement.SpeedBoost();
     }
 
-
-
-    void Start()
+    public void Die()
     {
-        
-    }
+        if (_dead) return;
 
-    void Update()
-    {
-        
+        _dead = true;
+        _healthStats.CurrentHealth = 0;
+
+        if (MenuManager.Instance != null)
+            MenuManager.Instance.LoseGame();
     }
 }
