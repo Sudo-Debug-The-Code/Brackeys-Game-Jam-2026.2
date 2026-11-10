@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class MazeManager : MonoBehaviour
@@ -48,11 +49,15 @@ public class MazeManager : MonoBehaviour
                 // Third fall and any later mistake on Layer 3.
                 if (onDeath != null)
                 {
-                    onDeath.Raise();
-                    MenuManager.Instance?.LoseGame();
+                    StartCoroutine(LoseScreenDealy());
                 }
-                Debug.Log("Player Death event called");
                 break;
         }
+    }
+    private IEnumerator LoseScreenDealy() 
+    {
+        yield return new WaitForSecondsRealtime(2f);
+        onDeath.Raise();
+        MenuManager.Instance?.LoseGame();
     }
 }

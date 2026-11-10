@@ -112,6 +112,7 @@ public class EnemyController : MonoBehaviour
     private IEnumerator ChaseState()
     {
         _state = State.Chase;
+        AudioManager.Instance.PlayMusic(AudioManager.Instance.ChaseMusic);
         _monsterAudio?.PlayGrowl();
         _characterMovement.MoveSpeedMultiplier = _enemyAttributes.ChaseSpeedMultiplier;
         float unseenTimer = 0f;
